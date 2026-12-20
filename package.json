@@ -1,0 +1,14 @@
+{
+  "name": "motadata-compare-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motadata ObserveOps / ServiceOps comparison site with a daily source-page monitor",
+  "scripts": {
+    "dev": "npx --yes serve . -l 8080",
+    "monitor": "node scripts/monitor.mjs",
+    "ack": "node scripts/monitor.mjs --ack",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

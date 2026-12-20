@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motadata ObserveOps and ServiceOps: feature comparison</title>
+<meta name="description" content="Feature-by-feature comparison of Motadata ObserveOps and ServiceOps with similar tools, based on each vendor's own documentation and refreshed daily.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ff6a13%27/%3E%3Cpath d=%27M7 24V8h4l5 8 5-8h4v16h-4V15l-5 8-5-8v9z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <h1>Motadata comparison</h1>
+      <p>ObserveOps and ServiceOps against similar tools. Every verdict links to the vendor page it came from.</p>
+    </div>
+    <a class="fresh" id="fresh" href="#sources" aria-live="polite">Loading…</a>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button data-tab="compare" class="on">Compare</button>
+    <button data-tab="leads">Where Motadata leads</button>
+    <button data-tab="editions">Editions</button>
+    <button data-tab="sources">Sources &amp; monitoring</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside id="side" class="stack">
+    <section class="panel">
+      <h2>Product line</h2>
+      <div class="seg"><button id="pl-obs">ObserveOps</button><button id="pl-itsm">ServiceOps</button></div>
+    </section>
+    <section class="panel">
+      <h2>Compare against</h2>
+      <div class="chips" id="vendorChips"></div>
+      <p class="note" id="scopeNote"></p>
+    </section>
+    <section class="panel">
+      <h2>Categories</h2>
+      <div class="chips" id="catChips"></div>
+    </section>
+    <section class="panel" id="filterPanel">
+      <h2>Filter rows</h2>
+      <input id="q" type="search" placeholder="Search a feature…" aria-label="Search a feature">
+      <label class="chk"><input type="checkbox" id="leadOnly"> Only rows where Motadata is ahead</label>
+    </section>
+  </aside>
+
+  <main>
+    <section id="tab-compare">
+      <div class="legend" id="legend"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="tablewrap"><table id="tbl"></table></div>
+      <p class="note" id="tblNote"></p>
+    </section>
+    <section id="tab-leads" class="hidden"><div id="leads"></div></section>
+    <section id="tab-editions" class="hidden"><div id="editions"></div></section>
+    <section id="tab-sources" class="hidden"><div id="sources"></div></section>
+  </main>
+</div>
+
+<aside id="drawer" class="drawer hidden" aria-label="Cell details">
+  <button class="close" id="drawerClose" aria-label="Close">×</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<footer class="foot">Information comes from each vendor's public documentation and product pages. Pricing is intentionally not compared. Vendors change their products, so check the linked page before quoting a row to a customer.</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

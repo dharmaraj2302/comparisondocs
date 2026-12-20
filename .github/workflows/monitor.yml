@@ -1,0 +1,64 @@
+name: Check source pages
+
+on:
+  schedule:
+    - cron: "30 20 * * *"   # every day at 02:00 IST (20:30 UTC)
+  workflow_dispatch:
+    inputs:
+      ack:
+        description: 'Mark a source as reviewed: paste its URL, or type "all". Leave empty for a normal check.'
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check every source page
+        if: ${{ github.event.inputs.ack == '' }}
+        run: node scripts/monitor.mjs
+
+      - name: Mark source(s) as reviewed
+        if: ${{ github.event.inputs.ack != '' }}
+        env:
+          ACK: ${{ github.event.inputs.ack }}
+        run: node scripts/monitor.mjs --ack "$ACK"
+
+      - name: Save results
+        run: |
+          git config user.name "source-monitor"
+          git config user.email "source-monitor@users.noreply.github.com"
+          git add data/status.json data/snapshots
+          if git diff --cached --quiet; then echo "Nothing to commit"; else
+            git commit -m "Source check $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Open or update the review issue
+        if: ${{ github.event.inputs.ack == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Source pages changed - review needed"
+          NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -s data/report.md ]; then
+            BODY=$(printf "Daily check on %s found the pages below. Compare each one with the matching rows on the site, update data/data.json if a verdict changed, then mark the page as reviewed (Actions > Check source pages > Run workflow > paste the URL).\n\n%s" "$(date -u +%Y-%m-%d)" "$(cat data/report.md)")
+            if [ -n "$NUM" ]; then gh issue edit "$NUM" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "No pages are waiting for review."
+          fi
