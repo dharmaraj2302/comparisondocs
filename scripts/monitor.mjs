@@ -95,6 +95,28 @@ async function fetchPage(url) {
   return last;
 }
 
+/* ---------- browser fallback (pages blocked to plain fetches or built in the browser) ---------- */
+let browserP = null;
+async function getBrowser() {
+  if (process.env.NO_BROWSER) return null;
+  if (!browserP) browserP = import("playwright").then((m) => m.chromium.launch()).catch(() => null);
+  return browserP;
+}
+export async function closeBrowser() { const b = await browserP; if (b) await b.close(); }
+async function renderPage(url) {
+  const b = await getBrowser();
+  if (!b) return null;
+  const ctx = await b.newContext({ userAgent: UA, locale: "en-US" });
+  try {
+    const pg = await ctx.newPage();
+    const res = await politely(new URL(url).host, () => pg.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 }));
+    await pg.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+    const type = (res && res.headers()["content-type"]) || "";
+    if (/pdf/i.test(type)) return { httpStatus: res.status(), finalUrl: pg.url(), type, body: "", pdf: true };
+    return { httpStatus: res ? res.status() : 0, finalUrl: pg.url(), type: type || "text/html", body: await pg.content() };
+  } catch (e) { return null; } finally { await ctx.close(); }
+}
+
 /* ---------- snapshots (the reviewed baseline, gzipped) ---------- */
 const snapPath = (u) => path.join(SNAP_DIR, id(u) + ".txt.gz");
 const readSnap = (u) => (fs.existsSync(snapPath(u)) ? zlib.gunzipSync(fs.readFileSync(snapPath(u))).toString("utf8") : null);
@@ -111,7 +133,9 @@ function diffCounts(base, cur) {
 async function check(url, prev, { rebase }) {
   const t = now();
   const base = { lastChecked: t, lastChanged: prev?.lastChanged || null, firstSeen: prev?.firstSeen || t };
-  const r = await fetchPage(url);
+  let r = await fetchPage(url), viaBrowser = false;
+  const needsBrowser = !r || r.httpStatus === 401 || r.httpStatus === 403 || r.httpStatus === 404 || r.httpStatus === 429 || (r.httpStatus < 400 && /html|xml/i.test(r.type) && toText(r.body || "").length < 300);
+  if (needsBrowser) { const rb = await renderPage(url); if (rb && !rb.pdf && rb.httpStatus > 0 && rb.httpStatus < 400 && toText(rb.body).length >= 300) { r = rb; viaBrowser = true; } }
   if (!r || r.error && !r.httpStatus) return { ...base, state: prev?.state === "changed" ? "changed" : "broken", httpStatus: 0, note: "Could not connect: " + (r?.error || "unknown"), added: prev?.added, removed: prev?.removed, title: prev?.title };
   if (r.httpStatus === 404 || r.httpStatus === 410) return { ...base, state: "broken", httpStatus: r.httpStatus, note: "Page not found (HTTP " + r.httpStatus + "). The source may have moved." };
   if (r.httpStatus === 401 || r.httpStatus === 403 || r.httpStatus === 429) return { ...base, state: prev?.state === "changed" ? "changed" : "blocked", httpStatus: r.httpStatus, note: "The site refused an automated visit (HTTP " + r.httpStatus + "). Check this one by hand.", added: prev?.added, removed: prev?.removed, title: prev?.title };
@@ -119,7 +143,7 @@ async function check(url, prev, { rebase }) {
   if (!/html|text|xml/i.test(r.type) && r.body.length === 0) return { ...base, state: "thin", httpStatus: r.httpStatus, note: "Not an HTML page (" + (r.type || "unknown type") + ")." };
 
   const text = toText(r.body), title = titleOf(r.body);
-  const out = { ...base, httpStatus: r.httpStatus, title, chars: text.length };
+  const out = { ...base, httpStatus: r.httpStatus, title, chars: text.length, ...(viaBrowser ? { viaBrowser: true } : {}) };
   if (r.finalUrl && r.finalUrl.replace(/\/$/, "") !== url.replace(/\/$/, "")) out.redirectedTo = r.finalUrl;
   if (text.length < 300) return { ...out, state: "thin", note: "Very little text came back, so the page is probably built in the browser. Check this one by hand." };
 
@@ -155,6 +179,7 @@ async function main() {
     }
   }
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, urls.length) }, worker));
+  await closeBrowser().catch(() => {});
 
   const merged = ackTarget && ackTarget !== "all" ? { ...prevAll, ...results } : results;
   const summary = { total: 0, ok: 0, changed: 0, broken: 0, blocked: 0, thin: 0 };

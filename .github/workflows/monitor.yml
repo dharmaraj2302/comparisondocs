@@ -28,6 +28,11 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install headless browser (for pages that refuse plain requests or are built in the browser)
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
       - name: Check every source page
         if: ${{ github.event.inputs.ack == '' }}
         run: node scripts/monitor.mjs
