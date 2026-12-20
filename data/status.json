@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-20T14:42:57.987Z",
+ "generatedAt": "2026-12-20T14:48:00.688Z",
  "summary": {
   "total": 256,
-  "ok": 238,
+  "ok": 244,
   "changed": 0,
   "broken": 1,
   "blocked": 5,
-  "thin": 12
+  "thin": 6
  },
  "urls": {
   "https://checkmk.com/application/files/4217/7736/0477/compare_checkmk_editions.pdf": {
-   "lastChecked": "2026-12-20T14:40:58.115Z",
+   "lastChecked": "2026-12-20T14:45:31.847Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:40:58.115Z",
    "httpStatus": 200,
@@ -21,7 +21,7 @@
    "removed": 0
   },
   "https://checkmk.com/blog/meet-new-checkmk-lineup": {
-   "lastChecked": "2026-12-20T14:40:58.116Z",
+   "lastChecked": "2026-12-20T14:45:31.848Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:18.727Z",
    "httpStatus": 200,
@@ -32,7 +32,7 @@
    "removed": 0
   },
   "https://checkmk.com/cms_check_check_cmk_inv.html": {
-   "lastChecked": "2026-12-20T14:40:58.116Z",
+   "lastChecked": "2026-12-20T14:45:31.848Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:18.727Z",
    "httpStatus": 200,
@@ -44,7 +44,7 @@
    "removed": 0
   },
   "https://checkmk.com/guides/virtual-server-monitoring": {
-   "lastChecked": "2026-12-20T14:40:58.116Z",
+   "lastChecked": "2026-12-20T14:45:31.848Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:18.727Z",
    "httpStatus": 200,
@@ -55,7 +55,7 @@
    "removed": 0
   },
   "https://checkmk.com/integrations": {
-   "lastChecked": "2026-12-20T14:40:59.570Z",
+   "lastChecked": "2026-12-20T14:45:32.912Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:18.727Z",
    "httpStatus": 200,
@@ -66,7 +66,7 @@
    "removed": 0
   },
   "https://checkmk.com/pricing": {
-   "lastChecked": "2026-12-20T14:40:59.885Z",
+   "lastChecked": "2026-12-20T14:45:33.316Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:19.326Z",
    "httpStatus": 200,
@@ -77,7 +77,7 @@
    "removed": 0
   },
   "https://checkmk.com/product/editions": {
-   "lastChecked": "2026-12-20T14:41:01.034Z",
+   "lastChecked": "2026-12-20T14:45:34.491Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:20.500Z",
    "httpStatus": 200,
@@ -89,7 +89,7 @@
    "removed": 0
   },
   "https://checkmk.com/werk/18704": {
-   "lastChecked": "2026-12-20T14:41:02.289Z",
+   "lastChecked": "2026-12-20T14:45:35.716Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:21.727Z",
    "httpStatus": 200,
@@ -101,7 +101,7 @@
    "removed": 0
   },
   "https://developer.servicenow.com/dev.do?_escaped_fragment_=%2Flearn%2Flearning-plans%2Fwashingtondc%2Fservicenow_application_developer%2Fapp_store_learnv2_domainseparation_washingtondc_what_is_domain_separation": {
-   "lastChecked": "2026-12-20T14:41:03.931Z",
+   "lastChecked": "2026-12-20T14:45:37.318Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:23.320Z",
    "httpStatus": 200,
@@ -112,7 +112,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/": {
-   "lastChecked": "2026-12-20T14:41:04.078Z",
+   "lastChecked": "2026-12-20T14:45:37.477Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:41:04.078Z",
    "httpStatus": 200,
@@ -123,7 +123,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/agent_linux.html": {
-   "lastChecked": "2026-12-20T14:41:04.579Z",
+   "lastChecked": "2026-12-20T14:45:37.909Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:23.517Z",
    "httpStatus": 200,
@@ -134,7 +134,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/alert_handlers.html": {
-   "lastChecked": "2026-12-20T14:41:05.065Z",
+   "lastChecked": "2026-12-20T14:45:38.494Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:24.047Z",
    "httpStatus": 200,
@@ -145,7 +145,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/appliance_backup.html": {
-   "lastChecked": "2026-12-20T14:41:05.288Z",
+   "lastChecked": "2026-12-20T14:45:38.577Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:24.424Z",
    "httpStatus": 200,
@@ -156,7 +156,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/availability.html": {
-   "lastChecked": "2026-12-20T14:41:05.834Z",
+   "lastChecked": "2026-12-20T14:45:39.098Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:24.551Z",
    "httpStatus": 200,
@@ -167,7 +167,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/backup.html": {
-   "lastChecked": "2026-12-20T14:41:06.384Z",
+   "lastChecked": "2026-12-20T14:45:39.625Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:25.067Z",
    "httpStatus": 200,
@@ -178,7 +178,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/basics_downtimes.html": {
-   "lastChecked": "2026-12-20T14:41:07.086Z",
+   "lastChecked": "2026-12-20T14:45:40.281Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:25.691Z",
    "httpStatus": 200,
@@ -189,7 +189,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/bi.html": {
-   "lastChecked": "2026-12-20T14:41:07.634Z",
+   "lastChecked": "2026-12-20T14:45:40.804Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:26.197Z",
    "httpStatus": 200,
@@ -200,7 +200,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/dcd.html": {
-   "lastChecked": "2026-12-20T14:41:07.770Z",
+   "lastChecked": "2026-12-20T14:45:40.871Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:26.710Z",
    "httpStatus": 200,
@@ -211,7 +211,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/devel_check_plugins.html": {
-   "lastChecked": "2026-12-20T14:41:08.184Z",
+   "lastChecked": "2026-12-20T14:45:41.333Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:26.833Z",
    "httpStatus": 200,
@@ -222,7 +222,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/devel_check_plugins_snmp.html": {
-   "lastChecked": "2026-12-20T14:41:08.846Z",
+   "lastChecked": "2026-12-20T14:45:41.996Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:27.343Z",
    "httpStatus": 200,
@@ -233,7 +233,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/ec.html": {
-   "lastChecked": "2026-12-20T14:41:08.888Z",
+   "lastChecked": "2026-12-20T14:45:42.186Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:27.850Z",
    "httpStatus": 200,
@@ -244,7 +244,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/forecast_graphs.html": {
-   "lastChecked": "2026-12-20T14:41:09.438Z",
+   "lastChecked": "2026-12-20T14:45:42.519Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:28.185Z",
    "httpStatus": 200,
@@ -255,7 +255,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/glossar.html": {
-   "lastChecked": "2026-12-20T14:41:10.148Z",
+   "lastChecked": "2026-12-20T14:45:43.186Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:28.484Z",
    "httpStatus": 200,
@@ -266,7 +266,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/hosts_setup.html": {
-   "lastChecked": "2026-12-20T14:41:10.545Z",
+   "lastChecked": "2026-12-20T14:45:43.580Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:28.879Z",
    "httpStatus": 200,
@@ -277,7 +277,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/install_packages.html": {
-   "lastChecked": "2026-12-20T14:41:11.250Z",
+   "lastChecked": "2026-12-20T14:45:44.242Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:29.515Z",
    "httpStatus": 200,
@@ -288,7 +288,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/intro_bestpractise.html": {
-   "lastChecked": "2026-12-20T14:41:11.647Z",
+   "lastChecked": "2026-12-20T14:45:44.634Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:29.905Z",
    "httpStatus": 200,
@@ -299,7 +299,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/intro_notifications.html": {
-   "lastChecked": "2026-12-20T14:41:12.347Z",
+   "lastChecked": "2026-12-20T14:45:45.291Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:30.528Z",
    "httpStatus": 200,
@@ -310,7 +310,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/intro_setup.html": {
-   "lastChecked": "2026-12-20T14:41:12.900Z",
+   "lastChecked": "2026-12-20T14:45:45.820Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:31.044Z",
    "httpStatus": 200,
@@ -321,7 +321,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/intro_users.html": {
-   "lastChecked": "2026-12-20T14:41:13.302Z",
+   "lastChecked": "2026-12-20T14:45:46.221Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:31.445Z",
    "httpStatus": 200,
@@ -332,7 +332,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/ldap.html": {
-   "lastChecked": "2026-12-20T14:41:13.857Z",
+   "lastChecked": "2026-12-20T14:45:46.750Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:31.959Z",
    "httpStatus": 200,
@@ -343,7 +343,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/mk_filestats.html": {
-   "lastChecked": "2026-12-20T14:41:14.406Z",
+   "lastChecked": "2026-12-20T14:45:47.280Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:32.471Z",
    "httpStatus": 200,
@@ -354,7 +354,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/monitoring_logfiles.html": {
-   "lastChecked": "2026-12-20T14:41:14.958Z",
+   "lastChecked": "2026-12-20T14:45:47.809Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:32.987Z",
    "httpStatus": 200,
@@ -365,7 +365,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/nagvis.html": {
-   "lastChecked": "2026-12-20T14:41:15.508Z",
+   "lastChecked": "2026-12-20T14:45:48.337Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:33.498Z",
    "httpStatus": 200,
@@ -376,7 +376,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/notifications_jira.html": {
-   "lastChecked": "2026-12-20T14:41:16.059Z",
+   "lastChecked": "2026-12-20T14:45:48.865Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:34.013Z",
    "httpStatus": 200,
@@ -387,7 +387,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/ntop.html": {
-   "lastChecked": "2026-12-20T14:41:16.759Z",
+   "lastChecked": "2026-12-20T14:45:49.519Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:34.633Z",
    "httpStatus": 200,
@@ -398,7 +398,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/opentelemetry.html": {
-   "lastChecked": "2026-12-20T14:41:17.456Z",
+   "lastChecked": "2026-12-20T14:45:50.173Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:35.256Z",
    "httpStatus": 200,
@@ -409,7 +409,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/predictive_monitoring.html": {
-   "lastChecked": "2026-12-20T14:41:18.006Z",
+   "lastChecked": "2026-12-20T14:45:50.701Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:35.767Z",
    "httpStatus": 200,
@@ -420,7 +420,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/sla.html": {
-   "lastChecked": "2026-12-20T14:41:18.559Z",
+   "lastChecked": "2026-12-20T14:45:51.229Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:36.284Z",
    "httpStatus": 200,
@@ -431,7 +431,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/snmp.html": {
-   "lastChecked": "2026-12-20T14:41:19.109Z",
+   "lastChecked": "2026-12-20T14:45:51.758Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:36.795Z",
    "httpStatus": 200,
@@ -442,7 +442,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/user_interface.html": {
-   "lastChecked": "2026-12-20T14:41:19.661Z",
+   "lastChecked": "2026-12-20T14:45:52.287Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:37.310Z",
    "httpStatus": 200,
@@ -453,7 +453,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/views.html": {
-   "lastChecked": "2026-12-20T14:41:20.213Z",
+   "lastChecked": "2026-12-20T14:45:52.816Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:37.820Z",
    "httpStatus": 200,
@@ -464,7 +464,7 @@
    "removed": 0
   },
   "https://docs.checkmk.com/latest/en/wato_services.html": {
-   "lastChecked": "2026-12-20T14:41:20.913Z",
+   "lastChecked": "2026-12-20T14:45:53.473Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:38.443Z",
    "httpStatus": 200,
@@ -475,7 +475,7 @@
    "removed": 0
   },
   "https://docs.datadoghq.com/": {
-   "lastChecked": "2026-12-20T14:41:21.612Z",
+   "lastChecked": "2026-12-20T14:45:54.128Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:39.068Z",
    "httpStatus": 200,
@@ -486,7 +486,7 @@
    "removed": 0
   },
   "https://docs.datadoghq.com/network_monitoring/devices/": {
-   "lastChecked": "2026-12-20T14:41:21.760Z",
+   "lastChecked": "2026-12-20T14:45:54.347Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:39.283Z",
    "httpStatus": 200,
@@ -497,7 +497,7 @@
    "removed": 0
   },
   "https://docs.dynatrace.com/docs/analyze-explore-automate/dashboards-and-notebooks/dashboards-new": {
-   "lastChecked": "2026-12-20T14:41:22.310Z",
+   "lastChecked": "2026-12-20T14:45:54.780Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:39.688Z",
    "httpStatus": 200,
@@ -509,7 +509,7 @@
    "removed": 0
   },
   "https://docs.dynatrace.com/docs/analyze-explore-automate/service-level-objectives": {
-   "lastChecked": "2026-12-20T14:41:22.330Z",
+   "lastChecked": "2026-12-20T14:45:54.841Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:39.762Z",
    "httpStatus": 200,
@@ -521,7 +521,7 @@
    "removed": 0
   },
   "https://docs.dynatrace.com/docs/discover-dynatrace/what-is-dynatrace": {
-   "lastChecked": "2026-12-20T14:41:22.402Z",
+   "lastChecked": "2026-12-20T14:45:54.976Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:39.782Z",
    "httpStatus": 200,
@@ -533,7 +533,7 @@
    "removed": 0
   },
   "https://docs.dynatrace.com/docs/observe/infrastructure-observability/extensions/netflow": {
-   "lastChecked": "2026-12-20T14:41:22.803Z",
+   "lastChecked": "2026-12-20T14:45:55.313Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:40.156Z",
    "httpStatus": 200,
@@ -545,7 +545,7 @@
    "removed": 0
   },
   "https://docs.dynatrace.com/docs/observe/infrastructure-observability/extensions/snmp-generic": {
-   "lastChecked": "2026-12-20T14:41:22.863Z",
+   "lastChecked": "2026-12-20T14:45:55.371Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:40.204Z",
    "httpStatus": 200,
@@ -557,7 +557,7 @@
    "removed": 0
   },
   "https://docs.dynatrace.com/docs/observe/infrastructure-observability/extensions/snmp-traps-statistics": {
-   "lastChecked": "2026-12-20T14:41:23.212Z",
+   "lastChecked": "2026-12-20T14:45:55.799Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:40.567Z",
    "httpStatus": 200,
@@ -569,7 +569,7 @@
    "removed": 0
   },
   "https://docs.dynatrace.com/latest.md": {
-   "lastChecked": "2026-12-20T14:41:23.415Z",
+   "lastChecked": "2026-12-20T14:45:55.841Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:40.718Z",
    "httpStatus": 200,
@@ -580,7 +580,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/": {
-   "lastChecked": "2026-12-20T14:41:23.621Z",
+   "lastChecked": "2026-12-20T14:45:56.227Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:40.977Z",
    "httpStatus": 200,
@@ -591,7 +591,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/API%20Documentation/observeops-api-documentation": {
-   "lastChecked": "2026-12-20T14:41:23.971Z",
+   "lastChecked": "2026-12-20T14:45:56.395Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:41.136Z",
    "httpStatus": 200,
@@ -602,7 +602,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/Adding%20and%20Managing%20Devices/discovery-profile/adding-network-devices": {
-   "lastChecked": "2026-12-20T14:41:24.034Z",
+   "lastChecked": "2026-12-20T14:45:56.660Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:41.390Z",
    "httpStatus": 200,
@@ -613,7 +613,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/Metric%20Analysis/anomaly-metric-explorer": {
-   "lastChecked": "2026-12-20T14:41:24.445Z",
+   "lastChecked": "2026-12-20T14:45:56.971Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:41.688Z",
    "httpStatus": 200,
@@ -624,7 +624,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/Metric%20Analysis/forecast-metric-explorer": {
-   "lastChecked": "2026-12-20T14:41:24.699Z",
+   "lastChecked": "2026-12-20T14:45:57.088Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:41.800Z",
    "httpStatus": 200,
@@ -635,7 +635,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/Metric%20Analysis/metric-explorer": {
-   "lastChecked": "2026-12-20T14:41:24.855Z",
+   "lastChecked": "2026-12-20T14:45:57.460Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:42.161Z",
    "httpStatus": 200,
@@ -646,7 +646,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/Metric%20Analysis/overview": {
-   "lastChecked": "2026-12-20T14:41:25.305Z",
+   "lastChecked": "2026-12-20T14:45:57.501Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:42.204Z",
    "httpStatus": 200,
@@ -657,7 +657,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/Reports/capacity-forecasting-reports": {
-   "lastChecked": "2026-12-20T14:41:25.780Z",
+   "lastChecked": "2026-12-20T14:45:57.894Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:42.587Z",
    "httpStatus": 200,
@@ -668,7 +668,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/agent-based-monitoring-system/agent-overview": {
-   "lastChecked": "2026-12-20T14:41:26.319Z",
+   "lastChecked": "2026-12-20T14:45:58.354Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:43.042Z",
    "httpStatus": 200,
@@ -679,7 +679,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/agent-based-monitoring-system/metric-log-configuration": {
-   "lastChecked": "2026-12-20T14:41:26.859Z",
+   "lastChecked": "2026-12-20T14:45:58.815Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:41:26.859Z",
    "httpStatus": 200,
@@ -690,7 +690,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/alerts-and-policies/alert-correlation": {
-   "lastChecked": "2026-12-20T14:41:27.397Z",
+   "lastChecked": "2026-12-20T14:45:59.273Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:43.942Z",
    "httpStatus": 200,
@@ -701,7 +701,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/alerts-and-policies/availability-correlation": {
-   "lastChecked": "2026-12-20T14:41:27.937Z",
+   "lastChecked": "2026-12-20T14:45:59.736Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:44.391Z",
    "httpStatus": 200,
@@ -712,7 +712,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/alerts-and-policies/observeops-policies/anomaly-policy": {
-   "lastChecked": "2026-12-20T14:41:28.476Z",
+   "lastChecked": "2026-12-20T14:46:00.194Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:44.842Z",
    "httpStatus": 200,
@@ -723,7 +723,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/alerts-and-policies/observeops-policies/forecast-policy": {
-   "lastChecked": "2026-12-20T14:41:29.020Z",
+   "lastChecked": "2026-12-20T14:46:00.656Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:45.263Z",
    "httpStatus": 200,
@@ -734,7 +734,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/alerts-and-policies/view-and-manage-alerts": {
-   "lastChecked": "2026-12-20T14:41:29.560Z",
+   "lastChecked": "2026-12-20T14:46:01.118Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:45.716Z",
    "httpStatus": 200,
@@ -745,7 +745,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/apm/apm-in-motadata": {
-   "lastChecked": "2026-12-20T14:41:30.102Z",
+   "lastChecked": "2026-12-20T14:46:01.580Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:46.166Z",
    "httpStatus": 200,
@@ -756,7 +756,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/dashboards/Overview": {
-   "lastChecked": "2026-12-20T14:41:30.644Z",
+   "lastChecked": "2026-12-20T14:46:02.040Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:46.616Z",
    "httpStatus": 200,
@@ -767,7 +767,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/flow-analysis/flow-configurations": {
-   "lastChecked": "2026-12-20T14:41:31.185Z",
+   "lastChecked": "2026-12-20T14:46:02.502Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:47.067Z",
    "httpStatus": 200,
@@ -778,7 +778,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/getting-started/health-monitoring-screen": {
-   "lastChecked": "2026-12-20T14:41:31.730Z",
+   "lastChecked": "2026-12-20T14:46:02.969Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:47.523Z",
    "httpStatus": 200,
@@ -789,7 +789,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/getting-started/installation-guide/motadata-observeops-installation-guide": {
-   "lastChecked": "2026-12-20T14:41:32.269Z",
+   "lastChecked": "2026-12-20T14:46:03.426Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:47.968Z",
    "httpStatus": 200,
@@ -800,7 +800,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/getting-started/installation-guide/motadata-observeops-installation-guide-DR": {
-   "lastChecked": "2026-12-20T14:41:32.808Z",
+   "lastChecked": "2026-12-20T14:46:03.886Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:48.414Z",
    "httpStatus": 200,
@@ -811,7 +811,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/getting-started/installation-guide/motadata-observeops-installation-guide-HA": {
-   "lastChecked": "2026-12-20T14:41:33.351Z",
+   "lastChecked": "2026-12-20T14:46:04.351Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:48.868Z",
    "httpStatus": 200,
@@ -822,7 +822,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/getting-started/license-guide": {
-   "lastChecked": "2026-12-20T14:41:33.889Z",
+   "lastChecked": "2026-12-20T14:46:04.808Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:49.317Z",
    "httpStatus": 200,
@@ -833,7 +833,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/integration-profile/create-integration-profile": {
-   "lastChecked": "2026-12-20T14:41:34.431Z",
+   "lastChecked": "2026-12-20T14:46:05.269Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:49.768Z",
    "httpStatus": 200,
@@ -844,7 +844,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/integrations/apc-netbotz-ups": {
-   "lastChecked": "2026-12-20T14:41:34.974Z",
+   "lastChecked": "2026-12-20T14:46:05.733Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:50.219Z",
    "httpStatus": 200,
@@ -855,7 +855,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/integrations/file-monitoring": {
-   "lastChecked": "2026-12-20T14:41:35.513Z",
+   "lastChecked": "2026-12-20T14:46:06.193Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:50.669Z",
    "httpStatus": 200,
@@ -866,7 +866,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/integrations/idrac": {
-   "lastChecked": "2026-12-20T14:41:36.049Z",
+   "lastChecked": "2026-12-20T14:46:06.653Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:51.116Z",
    "httpStatus": 200,
@@ -877,7 +877,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/integrations/index": {
-   "lastChecked": "2026-12-20T14:41:36.593Z",
+   "lastChecked": "2026-12-20T14:46:07.120Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:51.570Z",
    "httpStatus": 200,
@@ -888,7 +888,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/integrations/url": {
-   "lastChecked": "2026-12-20T14:41:37.131Z",
+   "lastChecked": "2026-12-20T14:46:07.576Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:52.018Z",
    "httpStatus": 200,
@@ -899,7 +899,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/log-management/how-to-view-and-analyze-the-logs": {
-   "lastChecked": "2026-12-20T14:41:37.671Z",
+   "lastChecked": "2026-12-20T14:46:08.038Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:52.467Z",
    "httpStatus": 200,
@@ -910,7 +910,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/log-management/log-collection-plugin": {
-   "lastChecked": "2026-12-20T14:41:38.212Z",
+   "lastChecked": "2026-12-20T14:46:08.498Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:52.923Z",
    "httpStatus": 200,
@@ -921,7 +921,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/log-management/log-ingestion": {
-   "lastChecked": "2026-12-20T14:41:38.888Z",
+   "lastChecked": "2026-12-20T14:46:09.024Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:53.422Z",
    "httpStatus": 200,
@@ -932,7 +932,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/log-management/overview": {
-   "lastChecked": "2026-12-20T14:41:39.293Z",
+   "lastChecked": "2026-12-20T14:46:09.423Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:53.825Z",
    "httpStatus": 200,
@@ -943,7 +943,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/monitors/monitor-settings": {
-   "lastChecked": "2026-12-20T14:41:39.832Z",
+   "lastChecked": "2026-12-20T14:46:09.884Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:54.273Z",
    "httpStatus": 200,
@@ -954,7 +954,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/monitors/process-monitoring": {
-   "lastChecked": "2026-12-20T14:41:40.375Z",
+   "lastChecked": "2026-12-20T14:46:10.345Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:54.724Z",
    "httpStatus": 200,
@@ -965,7 +965,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/monitors/service-monitoring": {
-   "lastChecked": "2026-12-20T14:41:40.918Z",
+   "lastChecked": "2026-12-20T14:46:10.807Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:55.174Z",
    "httpStatus": 200,
@@ -976,7 +976,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/monitors/snmp-device-catalog": {
-   "lastChecked": "2026-12-20T14:41:41.457Z",
+   "lastChecked": "2026-12-20T14:46:11.266Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:55.622Z",
    "httpStatus": 200,
@@ -987,7 +987,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/network-configuration-and-compliance-management/compliance-management/overview": {
-   "lastChecked": "2026-12-20T14:41:42.000Z",
+   "lastChecked": "2026-12-20T14:46:11.729Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:56.073Z",
    "httpStatus": 200,
@@ -998,7 +998,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/network-configuration-and-compliance-management/motadata-nccm": {
-   "lastChecked": "2026-12-20T14:41:42.546Z",
+   "lastChecked": "2026-12-20T14:46:12.189Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:56.521Z",
    "httpStatus": 200,
@@ -1009,7 +1009,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/network-configuration-and-compliance-management/nccm-onboarding": {
-   "lastChecked": "2026-12-20T14:41:43.089Z",
+   "lastChecked": "2026-12-20T14:46:12.649Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:56.974Z",
    "httpStatus": 200,
@@ -1020,7 +1020,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/network-configuration-and-compliance-management/overview": {
-   "lastChecked": "2026-12-20T14:41:43.636Z",
+   "lastChecked": "2026-12-20T14:46:13.111Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:57.424Z",
    "httpStatus": 200,
@@ -1031,7 +1031,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/plugin-management/runbooks/overview": {
-   "lastChecked": "2026-12-20T14:41:44.175Z",
+   "lastChecked": "2026-12-20T14:46:13.570Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:57.873Z",
    "httpStatus": 200,
@@ -1042,7 +1042,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/rum/motadata-rum": {
-   "lastChecked": "2026-12-20T14:41:44.716Z",
+   "lastChecked": "2026-12-20T14:46:14.031Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:58.326Z",
    "httpStatus": 200,
@@ -1053,7 +1053,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/slo/overview": {
-   "lastChecked": "2026-12-20T14:41:45.258Z",
+   "lastChecked": "2026-12-20T14:46:14.493Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:58.774Z",
    "httpStatus": 200,
@@ -1064,7 +1064,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/topology/topology-overview": {
-   "lastChecked": "2026-12-20T14:41:45.798Z",
+   "lastChecked": "2026-12-20T14:46:14.953Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:59.222Z",
    "httpStatus": 200,
@@ -1075,7 +1075,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/user-settings/overview": {
-   "lastChecked": "2026-12-20T14:41:46.339Z",
+   "lastChecked": "2026-12-20T14:46:15.414Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:16:59.674Z",
    "httpStatus": 200,
@@ -1086,7 +1086,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/utilities/cli-command": {
-   "lastChecked": "2026-12-20T14:41:46.879Z",
+   "lastChecked": "2026-12-20T14:46:15.874Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:00.123Z",
    "httpStatus": 200,
@@ -1097,7 +1097,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/utilities/icmp-ping": {
-   "lastChecked": "2026-12-20T14:41:47.419Z",
+   "lastChecked": "2026-12-20T14:46:16.334Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:00.574Z",
    "httpStatus": 200,
@@ -1108,7 +1108,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/utilities/snmp-walk": {
-   "lastChecked": "2026-12-20T14:41:47.960Z",
+   "lastChecked": "2026-12-20T14:46:16.795Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:01.021Z",
    "httpStatus": 200,
@@ -1119,7 +1119,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/observeops-docs/utilities/traceroute": {
-   "lastChecked": "2026-12-20T14:41:48.501Z",
+   "lastChecked": "2026-12-20T14:46:17.256Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:01.470Z",
    "httpStatus": 200,
@@ -1130,7 +1130,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs": {
-   "lastChecked": "2026-12-20T14:41:49.043Z",
+   "lastChecked": "2026-12-20T14:46:17.718Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:01.929Z",
    "httpStatus": 200,
@@ -1141,7 +1141,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/admin-section/ai/ai-overview": {
-   "lastChecked": "2026-12-20T14:41:49.581Z",
+   "lastChecked": "2026-12-20T14:46:18.178Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:02.376Z",
    "httpStatus": 200,
@@ -1152,7 +1152,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/admin-section/overview": {
-   "lastChecked": "2026-12-20T14:41:50.122Z",
+   "lastChecked": "2026-12-20T14:46:18.640Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:02.827Z",
    "httpStatus": 200,
@@ -1163,7 +1163,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/core-concepts/service-desk/change-management": {
-   "lastChecked": "2026-12-20T14:41:50.659Z",
+   "lastChecked": "2026-12-20T14:46:19.100Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:03.275Z",
    "httpStatus": 200,
@@ -1174,7 +1174,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/core-concepts/service-desk/knowledge-management/article-lifecycle": {
-   "lastChecked": "2026-12-20T14:41:51.198Z",
+   "lastChecked": "2026-12-20T14:46:19.560Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:03.722Z",
    "httpStatus": 200,
@@ -1185,7 +1185,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/core-concepts/service-desk/service-request-management": {
-   "lastChecked": "2026-12-20T14:41:51.737Z",
+   "lastChecked": "2026-12-20T14:46:20.019Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:04.170Z",
    "httpStatus": 200,
@@ -1196,7 +1196,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/getting-started/introduction/key-features": {
-   "lastChecked": "2026-12-20T14:41:52.278Z",
+   "lastChecked": "2026-12-20T14:46:20.479Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:04.621Z",
    "httpStatus": 200,
@@ -1207,7 +1207,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/getting-started/quick-start/for-administrators": {
-   "lastChecked": "2026-12-20T14:41:52.819Z",
+   "lastChecked": "2026-12-20T14:46:20.940Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:05.076Z",
    "httpStatus": 200,
@@ -1218,7 +1218,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/how-tos": {
-   "lastChecked": "2026-12-20T14:41:53.360Z",
+   "lastChecked": "2026-12-20T14:46:21.400Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:05.529Z",
    "httpStatus": 200,
@@ -1229,7 +1229,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/incident-management": {
-   "lastChecked": "2026-12-20T14:41:53.902Z",
+   "lastChecked": "2026-12-20T14:46:21.859Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:05.979Z",
    "httpStatus": 200,
@@ -1240,7 +1240,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/integration-docs/introduction": {
-   "lastChecked": "2026-12-20T14:41:54.441Z",
+   "lastChecked": "2026-12-20T14:46:22.318Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:06.426Z",
    "httpStatus": 200,
@@ -1251,7 +1251,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/setup-and-operations/saas-installation/accessing-your-saas-instance": {
-   "lastChecked": "2026-12-20T14:41:54.986Z",
+   "lastChecked": "2026-12-20T14:46:22.782Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:06.876Z",
    "httpStatus": 200,
@@ -1262,7 +1262,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/support-user-guide/managing-approvals": {
-   "lastChecked": "2026-12-20T14:41:55.522Z",
+   "lastChecked": "2026-12-20T14:46:23.239Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:07.321Z",
    "httpStatus": 200,
@@ -1273,7 +1273,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/technician-user-guide/introduction/getting-started": {
-   "lastChecked": "2026-12-20T14:41:56.063Z",
+   "lastChecked": "2026-12-20T14:46:23.699Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:07.769Z",
    "httpStatus": 200,
@@ -1284,7 +1284,7 @@
    "removed": 0
   },
   "https://docs.motadata.com/serviceops-docs/troubleshooting-guide/rdp-installation-and-troubleshooting": {
-   "lastChecked": "2026-12-20T14:41:56.603Z",
+   "lastChecked": "2026-12-20T14:46:24.158Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:08.218Z",
    "httpStatus": 200,
@@ -1295,7 +1295,7 @@
    "removed": 0
   },
   "https://docs.newrelic.com/docs/alerts/create-alert/set-thresholds/anomaly-detection/": {
-   "lastChecked": "2026-12-20T14:41:57.143Z",
+   "lastChecked": "2026-12-20T14:46:24.619Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:08.668Z",
    "httpStatus": 200,
@@ -1306,7 +1306,7 @@
    "removed": 0
   },
   "https://docs.newrelic.com/docs/network-performance-monitoring/advanced/snmp-profiles/": {
-   "lastChecked": "2026-12-20T14:41:57.606Z",
+   "lastChecked": "2026-12-20T14:46:25.081Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:09.114Z",
    "httpStatus": 200,
@@ -1317,7 +1317,7 @@
    "removed": 0
   },
   "https://docs.newrelic.com/docs/network-performance-monitoring/get-started/network-monitoring-best-practices/": {
-   "lastChecked": "2026-12-20T14:41:57.684Z",
+   "lastChecked": "2026-12-20T14:46:25.228Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:09.175Z",
    "httpStatus": 200,
@@ -1328,7 +1328,7 @@
    "removed": 0
   },
   "https://docs.newrelic.com/docs/new-relic-solutions/get-started/intro-new-relic/": {
-   "lastChecked": "2026-12-20T14:41:58.021Z",
+   "lastChecked": "2026-12-20T14:46:25.541Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:41:58.021Z",
    "httpStatus": 200,
@@ -1339,7 +1339,7 @@
    "removed": 0
   },
   "https://docs.newrelic.com/whats-new/2026/02/whats-new-02-24-workflow-automation/": {
-   "lastChecked": "2026-12-20T14:41:58.226Z",
+   "lastChecked": "2026-12-20T14:46:26.001Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:09.568Z",
    "httpStatus": 200,
@@ -1350,7 +1350,7 @@
    "removed": 0
   },
   "https://exchange.checkmk.com/p/create-topology-data": {
-   "lastChecked": "2026-12-20T14:41:58.759Z",
+   "lastChecked": "2026-12-20T14:46:26.119Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:10.829Z",
    "state": "broken",
@@ -1358,7 +1358,7 @@
    "note": "Page not found (HTTP 404). The source may have moved."
   },
   "https://exchange.checkmk.com/p/oxidized2": {
-   "lastChecked": "2026-12-20T14:41:58.765Z",
+   "lastChecked": "2026-12-20T14:46:27.071Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:11.303Z",
    "httpStatus": 200,
@@ -1369,7 +1369,7 @@
    "removed": 1
   },
   "https://forum.checkmk.com/t/configuration-changes-in-network-devices/26021": {
-   "lastChecked": "2026-12-20T14:41:59.164Z",
+   "lastChecked": "2026-12-20T14:46:27.389Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:11.627Z",
    "httpStatus": 200,
@@ -1379,7 +1379,7 @@
    "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
   },
   "https://manageengine.com/network-monitoring/help/enable-add-ons.html": {
-   "lastChecked": "2026-12-20T14:41:59.517Z",
+   "lastChecked": "2026-12-20T14:46:27.542Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:11.651Z",
    "httpStatus": 200,
@@ -1391,7 +1391,7 @@
    "removed": 0
   },
   "https://manageengine.com/products/desktop-central/": {
-   "lastChecked": "2026-12-20T14:41:59.770Z",
+   "lastChecked": "2026-12-20T14:46:28.429Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:11.959Z",
    "httpStatus": 200,
@@ -1402,7 +1402,7 @@
    "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
   },
   "https://marketplace.atlassian.com/apps/1218447/endpoint-central-formerly-desktop-central": {
-   "lastChecked": "2026-12-20T14:41:59.796Z",
+   "lastChecked": "2026-12-20T14:46:28.577Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:12.135Z",
    "httpStatus": 200,
@@ -1414,27 +1414,31 @@
    "removed": 0
   },
   "https://motadata.com/features": {
-   "lastChecked": "2026-12-20T14:41:59.975Z",
+   "lastChecked": "2026-12-20T14:46:28.903Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:12.304Z",
    "httpStatus": 200,
    "title": "Motadata Platform Features | ObserveOps and ServiceOps",
-   "chars": 0,
-   "state": "thin",
-   "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
+   "chars": 28583,
+   "viaBrowser": true,
+   "state": "ok",
+   "added": 0,
+   "removed": 0
   },
   "https://motadata.com/products/observeops-infinity": {
-   "lastChecked": "2026-12-20T14:42:00.260Z",
+   "lastChecked": "2026-12-20T14:46:31.611Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:12.466Z",
    "httpStatus": 200,
    "title": "ObserveOps Infinity: One Observability Edition | Motadata",
-   "chars": 0,
-   "state": "thin",
-   "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
+   "chars": 9502,
+   "viaBrowser": true,
+   "state": "ok",
+   "added": 0,
+   "removed": 0
   },
   "https://newrelic.com/pricing": {
-   "lastChecked": "2026-12-20T14:42:00.500Z",
+   "lastChecked": "2026-12-20T14:46:31.762Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:13.073Z",
    "httpStatus": 200,
@@ -1445,7 +1449,7 @@
    "removed": 0
   },
   "https://support.atlassian.com/assets/docs/what-is-assets-in-jira-service-management-cloud/": {
-   "lastChecked": "2026-12-20T14:42:00.561Z",
+   "lastChecked": "2026-12-20T14:46:31.903Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:13.143Z",
    "httpStatus": 200,
@@ -1456,7 +1460,7 @@
    "removed": 0
   },
   "https://support.atlassian.com/jira-service-management-cloud/docs/group-customers-into-organizations/": {
-   "lastChecked": "2026-12-20T14:42:00.990Z",
+   "lastChecked": "2026-12-20T14:46:32.429Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:13.629Z",
    "httpStatus": 200,
@@ -1467,7 +1471,7 @@
    "removed": 0
   },
   "https://support.atlassian.com/jira-service-management-cloud/docs/what-is-jira-service-management/": {
-   "lastChecked": "2026-12-20T14:42:01.422Z",
+   "lastChecked": "2026-12-20T14:46:33.170Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:01.422Z",
    "httpStatus": 200,
@@ -1478,7 +1482,7 @@
    "removed": 0
   },
   "https://support.freshservice.com/en/support/home": {
-   "lastChecked": "2026-12-20T14:42:01.635Z",
+   "lastChecked": "2026-12-20T14:46:33.987Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:01.635Z",
    "httpStatus": 200,
@@ -1490,7 +1494,7 @@
    "removed": 0
   },
   "https://support.freshservice.com/support/solutions/articles/50000000143-where-do-i-configure-single-sign-on-within-freshservice-": {
-   "lastChecked": "2026-12-20T14:42:02.001Z",
+   "lastChecked": "2026-12-20T14:46:34.459Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:13.705Z",
    "httpStatus": 200,
@@ -1501,7 +1505,7 @@
    "removed": 1
   },
   "https://www.atlassian.com/collections/service/pricing?bundle=jira-service-management": {
-   "lastChecked": "2026-12-20T14:42:02.251Z",
+   "lastChecked": "2026-12-20T14:46:35.128Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:13.839Z",
    "httpStatus": 200,
@@ -1512,7 +1516,7 @@
    "removed": 0
   },
   "https://www.atlassian.com/software/jira/service-management/mobile-app": {
-   "lastChecked": "2026-12-20T14:42:02.445Z",
+   "lastChecked": "2026-12-20T14:46:35.602Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:13.901Z",
    "httpStatus": 200,
@@ -1523,7 +1527,7 @@
    "removed": 0
   },
   "https://www.datadoghq.com/pricing/": {
-   "lastChecked": "2026-12-20T14:42:02.672Z",
+   "lastChecked": "2026-12-20T14:46:35.888Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:14.177Z",
    "httpStatus": 200,
@@ -1534,7 +1538,7 @@
    "removed": 0
   },
   "https://www.dynatrace.com/pricing/": {
-   "lastChecked": "2026-12-20T14:42:02.901Z",
+   "lastChecked": "2026-12-20T14:46:35.959Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:14.346Z",
    "httpStatus": 200,
@@ -1545,7 +1549,7 @@
    "removed": 0
   },
   "https://www.freshworks.com/freshservice/features/": {
-   "lastChecked": "2026-12-20T14:42:02.923Z",
+   "lastChecked": "2026-12-20T14:46:36.163Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:02.923Z",
    "httpStatus": 200,
@@ -1556,7 +1560,7 @@
    "removed": 0
   },
   "https://www.freshworks.com/freshservice/itam/pricing/": {
-   "lastChecked": "2026-12-20T14:42:02.940Z",
+   "lastChecked": "2026-12-20T14:46:36.261Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:14.364Z",
    "httpStatus": 200,
@@ -1567,7 +1571,7 @@
    "removed": 0
   },
   "https://www.freshworks.com/freshservice/pricing/": {
-   "lastChecked": "2026-12-20T14:42:03.043Z",
+   "lastChecked": "2026-12-20T14:46:36.320Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:14.460Z",
    "httpStatus": 200,
@@ -1578,7 +1582,7 @@
    "removed": 0
   },
   "https://www.freshworks.com/patch-management/software/": {
-   "lastChecked": "2026-12-20T14:42:03.328Z",
+   "lastChecked": "2026-12-20T14:46:36.776Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:14.501Z",
    "httpStatus": 200,
@@ -1589,7 +1593,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/it-operations-management/": {
-   "lastChecked": "2026-12-20T14:42:03.476Z",
+   "lastChecked": "2026-12-20T14:46:37.215Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:14.576Z",
    "httpStatus": 200,
@@ -1600,7 +1604,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/it-operations-management/product-announcement.html": {
-   "lastChecked": "2026-12-20T14:42:03.504Z",
+   "lastChecked": "2026-12-20T14:46:37.513Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:14.807Z",
    "httpStatus": 200,
@@ -1611,7 +1615,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/log-management/help/admin-settings/custom-log-format.html": {
-   "lastChecked": "2026-12-20T14:42:03.776Z",
+   "lastChecked": "2026-12-20T14:46:37.640Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:03.776Z",
    "httpStatus": 200,
@@ -1622,7 +1626,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/log-management/help/data-source-configuration/linux-unix-systems/unix.html": {
-   "lastChecked": "2026-12-20T14:42:03.925Z",
+   "lastChecked": "2026-12-20T14:46:38.028Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:03.925Z",
    "httpStatus": 200,
@@ -1633,7 +1637,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/log-management/help/working-with-log360/search/forensic-search.html": {
-   "lastChecked": "2026-12-20T14:42:04.381Z",
+   "lastChecked": "2026-12-20T14:46:38.492Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:04.381Z",
    "httpStatus": 200,
@@ -1644,7 +1648,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/log-management/help/working-with-log360/search/how-to-extract-new-fields.html": {
-   "lastChecked": "2026-12-20T14:42:04.919Z",
+   "lastChecked": "2026-12-20T14:46:38.555Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:04.919Z",
    "httpStatus": 200,
@@ -1655,7 +1659,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-configuration-manager/help/adding-schedules-v12.html": {
-   "lastChecked": "2026-12-20T14:42:04.938Z",
+   "lastChecked": "2026-12-20T14:46:39.072Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:16.068Z",
    "httpStatus": 200,
@@ -1666,7 +1670,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-configuration-manager/help/admin-operations-v12.html": {
-   "lastChecked": "2026-12-20T14:42:05.444Z",
+   "lastChecked": "2026-12-20T14:46:39.587Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:16.701Z",
    "httpStatus": 200,
@@ -1677,7 +1681,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-configuration-manager/help/backup-restore.html": {
-   "lastChecked": "2026-12-20T14:42:06.140Z",
+   "lastChecked": "2026-12-20T14:46:40.109Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:17.329Z",
    "httpStatus": 200,
@@ -1688,7 +1692,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-configuration-manager/help/change-detection-v12.html": {
-   "lastChecked": "2026-12-20T14:42:06.646Z",
+   "lastChecked": "2026-12-20T14:46:40.622Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:17.954Z",
    "httpStatus": 200,
@@ -1699,7 +1703,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-configuration-manager/help/firmware-upgrade-using-configlets-v12.html": {
-   "lastChecked": "2026-12-20T14:42:07.148Z",
+   "lastChecked": "2026-12-20T14:46:41.138Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:18.500Z",
    "httpStatus": 200,
@@ -1710,7 +1714,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-configuration-manager/help/reports-v12.html": {
-   "lastChecked": "2026-12-20T14:42:07.676Z",
+   "lastChecked": "2026-12-20T14:46:41.654Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:19.158Z",
    "httpStatus": 200,
@@ -1721,7 +1725,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-configuration-manager/help/uploading-configurations-v12.html": {
-   "lastChecked": "2026-12-20T14:42:08.178Z",
+   "lastChecked": "2026-12-20T14:46:42.171Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:19.697Z",
    "httpStatus": 200,
@@ -1732,7 +1736,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/access-points.html": {
-   "lastChecked": "2026-12-20T14:42:08.695Z",
+   "lastChecked": "2026-12-20T14:46:42.679Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:20.332Z",
    "httpStatus": 200,
@@ -1743,7 +1747,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/adaptive-thresholds.html": {
-   "lastChecked": "2026-12-20T14:42:09.202Z",
+   "lastChecked": "2026-12-20T14:46:43.192Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:20.907Z",
    "httpStatus": 200,
@@ -1754,7 +1758,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/add-domain.html": {
-   "lastChecked": "2026-12-20T14:42:09.709Z",
+   "lastChecked": "2026-12-20T14:46:43.709Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:21.599Z",
    "httpStatus": 200,
@@ -1765,7 +1769,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/add-file-monitoring-template.html": {
-   "lastChecked": "2026-12-20T14:42:10.233Z",
+   "lastChecked": "2026-12-20T14:46:44.222Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:22.220Z",
    "httpStatus": 200,
@@ -1776,7 +1780,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/add-workflow.html": {
-   "lastChecked": "2026-12-20T14:42:10.836Z",
+   "lastChecked": "2026-12-20T14:46:44.738Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:22.841Z",
    "httpStatus": 200,
@@ -1787,7 +1791,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/agent-based-vs-agentless-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:11.369Z",
+   "lastChecked": "2026-12-20T14:46:45.258Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:23.459Z",
    "httpStatus": 200,
@@ -1798,7 +1802,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/anomaly-detection.html": {
-   "lastChecked": "2026-12-20T14:42:11.882Z",
+   "lastChecked": "2026-12-20T14:46:45.785Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:24.007Z",
    "httpStatus": 200,
@@ -1809,7 +1813,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/associate-device-template.html": {
-   "lastChecked": "2026-12-20T14:42:12.388Z",
+   "lastChecked": "2026-12-20T14:46:46.244Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:24.546Z",
    "httpStatus": 200,
@@ -1820,7 +1824,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/capacity-planning-reports.html": {
-   "lastChecked": "2026-12-20T14:42:12.893Z",
+   "lastChecked": "2026-12-20T14:46:46.297Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:25.092Z",
    "httpStatus": 200,
@@ -1831,7 +1835,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/configure-failover-new.html": {
-   "lastChecked": "2026-12-20T14:42:13.420Z",
+   "lastChecked": "2026-12-20T14:46:46.812Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:25.635Z",
    "httpStatus": 200,
@@ -1842,7 +1846,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/create-users.html": {
-   "lastChecked": "2026-12-20T14:42:13.989Z",
+   "lastChecked": "2026-12-20T14:46:47.320Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:26.235Z",
    "httpStatus": 200,
@@ -1853,7 +1857,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/device-templates.html": {
-   "lastChecked": "2026-12-20T14:42:14.498Z",
+   "lastChecked": "2026-12-20T14:46:47.832Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:26.786Z",
    "httpStatus": 200,
@@ -1864,7 +1868,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/enable-add-ons.html": {
-   "lastChecked": "2026-12-20T14:42:15.021Z",
+   "lastChecked": "2026-12-20T14:46:48.348Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:27.403Z",
    "httpStatus": 200,
@@ -1875,7 +1879,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/forecast-alerts.html": {
-   "lastChecked": "2026-12-20T14:42:15.528Z",
+   "lastChecked": "2026-12-20T14:46:48.866Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:28.025Z",
    "httpStatus": 200,
@@ -1886,7 +1890,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/getting-started-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:16.051Z",
+   "lastChecked": "2026-12-20T14:46:49.379Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:28.682Z",
    "httpStatus": 200,
@@ -1897,7 +1901,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/glossary-opmanager.html": {
-   "lastChecked": "2026-12-20T14:42:16.642Z",
+   "lastChecked": "2026-12-20T14:46:49.898Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:29.225Z",
    "httpStatus": 200,
@@ -1908,7 +1912,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/hardware-and-software-requirements.html": {
-   "lastChecked": "2026-12-20T14:42:17.142Z",
+   "lastChecked": "2026-12-20T14:46:50.408Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:29.782Z",
    "httpStatus": 200,
@@ -1919,7 +1923,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/hyperv-discovery.html": {
-   "lastChecked": "2026-12-20T14:42:17.695Z",
+   "lastChecked": "2026-12-20T14:46:50.921Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:30.355Z",
    "httpStatus": 200,
@@ -1930,7 +1934,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/index.html": {
-   "lastChecked": "2026-12-20T14:42:18.262Z",
+   "lastChecked": "2026-12-20T14:46:51.441Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:30.976Z",
    "httpStatus": 200,
@@ -1942,7 +1946,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/integrate-apm.html": {
-   "lastChecked": "2026-12-20T14:42:18.875Z",
+   "lastChecked": "2026-12-20T14:46:51.949Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:31.632Z",
    "httpStatus": 200,
@@ -1953,7 +1957,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/integrate-log360.html": {
-   "lastChecked": "2026-12-20T14:42:19.400Z",
+   "lastChecked": "2026-12-20T14:46:52.465Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:32.218Z",
    "httpStatus": 200,
@@ -1964,7 +1968,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/integrate-servicenow.html": {
-   "lastChecked": "2026-12-20T14:42:19.935Z",
+   "lastChecked": "2026-12-20T14:46:52.979Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:32.775Z",
    "httpStatus": 200,
@@ -1975,7 +1979,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/ip-sla-common-queries.html": {
-   "lastChecked": "2026-12-20T14:42:20.821Z",
+   "lastChecked": "2026-12-20T14:46:53.649Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:33.483Z",
    "httpStatus": 200,
@@ -1986,7 +1990,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/ipmi-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:21.414Z",
+   "lastChecked": "2026-12-20T14:46:54.173Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:34.026Z",
    "httpStatus": 200,
@@ -1997,7 +2001,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/layer2-maps.html": {
-   "lastChecked": "2026-12-20T14:42:21.919Z",
+   "lastChecked": "2026-12-20T14:46:54.693Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:34.563Z",
    "httpStatus": 200,
@@ -2008,7 +2012,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/mib-browser.html": {
-   "lastChecked": "2026-12-20T14:42:22.459Z",
+   "lastChecked": "2026-12-20T14:46:55.206Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:35.221Z",
    "httpStatus": 200,
@@ -2019,7 +2023,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/monitor-url.html": {
-   "lastChecked": "2026-12-20T14:42:22.985Z",
+   "lastChecked": "2026-12-20T14:46:55.722Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:35.764Z",
    "httpStatus": 200,
@@ -2030,7 +2034,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/monitor-windows-eventlogs.html": {
-   "lastChecked": "2026-12-20T14:42:23.497Z",
+   "lastChecked": "2026-12-20T14:46:56.247Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:36.503Z",
    "httpStatus": 200,
@@ -2041,7 +2045,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/monitor-wmi-service.html": {
-   "lastChecked": "2026-12-20T14:42:24.037Z",
+   "lastChecked": "2026-12-20T14:46:56.762Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:37.056Z",
    "httpStatus": 200,
@@ -2052,7 +2056,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/monitoring-vmware-server.html": {
-   "lastChecked": "2026-12-20T14:42:24.596Z",
+   "lastChecked": "2026-12-20T14:46:57.277Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:37.601Z",
    "httpStatus": 200,
@@ -2063,7 +2067,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/network-visualization.html": {
-   "lastChecked": "2026-12-20T14:42:25.100Z",
+   "lastChecked": "2026-12-20T14:46:57.799Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:38.221Z",
    "httpStatus": 200,
@@ -2074,7 +2078,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/nutanix-prism-central-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:25.649Z",
+   "lastChecked": "2026-12-20T14:46:58.308Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:38.850Z",
    "httpStatus": 200,
@@ -2085,7 +2089,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/opmanager-alarms-notifications.html": {
-   "lastChecked": "2026-12-20T14:42:26.261Z",
+   "lastChecked": "2026-12-20T14:46:58.825Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:39.391Z",
    "httpStatus": 200,
@@ -2096,7 +2100,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/opmanager-reports-info.html": {
-   "lastChecked": "2026-12-20T14:42:26.773Z",
+   "lastChecked": "2026-12-20T14:46:59.338Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:39.941Z",
    "httpStatus": 200,
@@ -2107,7 +2111,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/opmanager-ups-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:27.309Z",
+   "lastChecked": "2026-12-20T14:46:59.857Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:40.640Z",
    "httpStatus": 200,
@@ -2118,7 +2122,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/performance-monitors-list.html": {
-   "lastChecked": "2026-12-20T14:42:27.809Z",
+   "lastChecked": "2026-12-20T14:47:00.381Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:41.191Z",
    "httpStatus": 200,
@@ -2129,7 +2133,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/problem-and-event-correlation.html": {
-   "lastChecked": "2026-12-20T14:42:28.348Z",
+   "lastChecked": "2026-12-20T14:47:00.894Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:41.740Z",
    "httpStatus": 200,
@@ -2140,7 +2144,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/read-me.html": {
-   "lastChecked": "2026-12-20T14:42:28.956Z",
+   "lastChecked": "2026-12-20T14:47:01.409Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:42.445Z",
    "httpStatus": 200,
@@ -2151,7 +2155,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/rest-api-opmanager.html": {
-   "lastChecked": "2026-12-20T14:42:29.529Z",
+   "lastChecked": "2026-12-20T14:47:01.916Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:43.025Z",
    "httpStatus": 200,
@@ -2163,7 +2167,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/scalability-recommendations.html": {
-   "lastChecked": "2026-12-20T14:42:30.078Z",
+   "lastChecked": "2026-12-20T14:47:02.482Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:43.632Z",
    "httpStatus": 200,
@@ -2174,7 +2178,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/script-template.html": {
-   "lastChecked": "2026-12-20T14:42:30.573Z",
+   "lastChecked": "2026-12-20T14:47:02.986Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:44.170Z",
    "httpStatus": 200,
@@ -2185,7 +2189,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/sms-alerting.html": {
-   "lastChecked": "2026-12-20T14:42:31.251Z",
+   "lastChecked": "2026-12-20T14:47:03.692Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:45.032Z",
    "httpStatus": 200,
@@ -2196,7 +2200,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/suppress-alarms.html": {
-   "lastChecked": "2026-12-20T14:42:31.682Z",
+   "lastChecked": "2026-12-20T14:47:04.145Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:45.408Z",
    "httpStatus": 200,
@@ -2207,7 +2211,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/trap-processing.html": {
-   "lastChecked": "2026-12-20T14:42:32.201Z",
+   "lastChecked": "2026-12-20T14:47:04.654Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:45.949Z",
    "httpStatus": 200,
@@ -2218,7 +2222,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/types-of-views.html": {
-   "lastChecked": "2026-12-20T14:42:32.778Z",
+   "lastChecked": "2026-12-20T14:47:05.169Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:46.515Z",
    "httpStatus": 200,
@@ -2229,7 +2233,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/network-monitoring/help/xen-discovery.html": {
-   "lastChecked": "2026-12-20T14:42:33.289Z",
+   "lastChecked": "2026-12-20T14:47:05.681Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:47.191Z",
    "httpStatus": 200,
@@ -2240,7 +2244,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/news/opmanager-12-2-unified-it-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:33.827Z",
+   "lastChecked": "2026-12-20T14:47:06.196Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:47.735Z",
    "httpStatus": 200,
@@ -2251,7 +2255,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/applications_manager/help/apm-insight-getting-started.html": {
-   "lastChecked": "2026-12-20T14:42:34.338Z",
+   "lastChecked": "2026-12-20T14:47:06.711Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:48.281Z",
    "httpStatus": 200,
@@ -2262,7 +2266,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/applications_manager/help/configuring-rum-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:34.862Z",
+   "lastChecked": "2026-12-20T14:47:07.226Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:48.856Z",
    "httpStatus": 200,
@@ -2273,7 +2277,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/applications_manager/help/http-url-sequence-monitors.html": {
-   "lastChecked": "2026-12-20T14:42:35.367Z",
+   "lastChecked": "2026-12-20T14:47:07.740Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:49.481Z",
    "httpStatus": 200,
@@ -2284,7 +2288,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/applications_manager/help/key-features-applications.html": {
-   "lastChecked": "2026-12-20T14:42:35.929Z",
+   "lastChecked": "2026-12-20T14:47:08.254Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:50.036Z",
    "httpStatus": 200,
@@ -2295,7 +2299,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/applications_manager/help/kubernetes-performance-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:36.438Z",
+   "lastChecked": "2026-12-20T14:47:08.766Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:50.621Z",
    "httpStatus": 200,
@@ -2306,7 +2310,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/applications_manager/help/what-is-opentelemetry.html": {
-   "lastChecked": "2026-12-20T14:42:37.080Z",
+   "lastChecked": "2026-12-20T14:47:09.277Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:51.170Z",
    "httpStatus": 200,
@@ -2317,7 +2321,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/desktop-central/patch-management-uem.html": {
-   "lastChecked": "2026-12-20T14:42:37.676Z",
+   "lastChecked": "2026-12-20T14:47:09.793Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:51.711Z",
    "httpStatus": 200,
@@ -2328,7 +2332,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/desktop-central/pricing.html": {
-   "lastChecked": "2026-12-20T14:42:38.239Z",
+   "lastChecked": "2026-12-20T14:47:10.309Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:52.433Z",
    "httpStatus": 200,
@@ -2339,7 +2343,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/firewall/help/configure-cisco-firewalls.html": {
-   "lastChecked": "2026-12-20T14:42:38.747Z",
+   "lastChecked": "2026-12-20T14:47:10.829Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:53.008Z",
    "httpStatus": 200,
@@ -2350,7 +2354,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/netflow/help/alert-profiles-management.html": {
-   "lastChecked": "2026-12-20T14:42:39.250Z",
+   "lastChecked": "2026-12-20T14:47:11.338Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:53.637Z",
    "httpStatus": 200,
@@ -2361,7 +2365,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/netflow/help/multicast-traffic.html": {
-   "lastChecked": "2026-12-20T14:42:39.801Z",
+   "lastChecked": "2026-12-20T14:47:11.855Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:54.221Z",
    "httpStatus": 200,
@@ -2372,7 +2376,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/netflow/help/supported-devices-netflow.html": {
-   "lastChecked": "2026-12-20T14:42:40.308Z",
+   "lastChecked": "2026-12-20T14:47:12.372Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:54.778Z",
    "httpStatus": 200,
@@ -2384,7 +2388,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/service-desk/": {
-   "lastChecked": "2026-12-20T14:42:40.834Z",
+   "lastChecked": "2026-12-20T14:47:12.888Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:55.442Z",
    "httpStatus": 200,
@@ -2395,7 +2399,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/service-desk/ad-sso-integration.html": {
-   "lastChecked": "2026-12-20T14:42:41.397Z",
+   "lastChecked": "2026-12-20T14:47:13.393Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:56.218Z",
    "httpStatus": 200,
@@ -2407,7 +2411,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/service-desk/help/index.html": {
-   "lastChecked": "2026-12-20T14:42:41.963Z",
+   "lastChecked": "2026-12-20T14:47:13.904Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:56.763Z",
    "httpStatus": 200,
@@ -2419,7 +2423,7 @@
    "removed": 0
   },
   "https://www.manageengine.com/products/service-desk/itsm/itsm-observability-integration.html": {
-   "lastChecked": "2026-12-20T14:42:42.521Z",
+   "lastChecked": "2026-12-20T14:47:14.508Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:57.586Z",
    "httpStatus": 200,
@@ -2430,49 +2434,57 @@
    "removed": 0
   },
   "https://www.motadata.com/aiops-docs": {
-   "lastChecked": "2026-12-20T14:42:43.121Z",
+   "lastChecked": "2026-12-20T14:47:15.103Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:58.246Z",
    "httpStatus": 200,
    "title": "Motadata Documentation | ObserveOps & ServiceOps Platform Guides",
-   "chars": 0,
+   "chars": 1648,
+   "viaBrowser": true,
    "redirectedTo": "https://www.motadata.com/docs",
-   "state": "thin",
-   "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
+   "state": "ok",
+   "added": 0,
+   "removed": 0
   },
   "https://www.motadata.com/aiops-platform/": {
-   "lastChecked": "2026-12-20T14:42:43.681Z",
+   "lastChecked": "2026-12-20T14:47:15.661Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:58.859Z",
    "httpStatus": 200,
    "title": "ObserveOps — Unified Observability Platform | Motadata",
-   "chars": 0,
+   "chars": 7442,
+   "viaBrowser": true,
    "redirectedTo": "https://www.motadata.com/products/observeops",
-   "state": "thin",
-   "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
+   "state": "ok",
+   "added": 0,
+   "removed": 0
   },
   "https://www.motadata.com/features/url-monitoring": {
-   "lastChecked": "2026-12-20T14:42:44.416Z",
+   "lastChecked": "2026-12-20T14:47:16.299Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:17:59.705Z",
    "httpStatus": 200,
    "title": "URL Monitoring Tool for HTTP/HTTPS Endpoints | Motadata",
-   "chars": 0,
-   "state": "thin",
-   "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
+   "chars": 7221,
+   "viaBrowser": true,
+   "state": "ok",
+   "added": 0,
+   "removed": 0
   },
   "https://www.motadata.com/products/serviceops": {
-   "lastChecked": "2026-12-20T14:42:44.916Z",
+   "lastChecked": "2026-12-20T14:47:16.806Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:00.173Z",
    "httpStatus": 200,
    "title": "ITSM Software | AI-Powered IT Service Management Platform – Motadata",
-   "chars": 0,
-   "state": "thin",
-   "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
+   "chars": 8333,
+   "viaBrowser": true,
+   "state": "ok",
+   "added": 0,
+   "removed": 0
   },
   "https://www.servicenow.com/community/product-launch-blogs/self-hosted-offering-deploy-the-full-servicenow-ai-platform-on/ba-p/3524144": {
-   "lastChecked": "2026-12-20T14:42:45.337Z",
+   "lastChecked": "2026-12-20T14:47:27.892Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:00.687Z",
    "state": "blocked",
@@ -2480,7 +2492,7 @@
    "note": "The site refused an automated visit (HTTP 403). Check this one by hand."
   },
   "https://www.servicenow.com/community/sysadmin-forum/modules-of-servicenow/m-p/3265547": {
-   "lastChecked": "2026-12-20T14:42:45.411Z",
+   "lastChecked": "2026-12-20T14:47:29.178Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:01.144Z",
    "state": "blocked",
@@ -2488,7 +2500,7 @@
    "note": "The site refused an automated visit (HTTP 403). Check this one by hand."
   },
   "https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/resource-center/ebook/ebk-how-servicenow-delivers-safe-and-secure-cloud-services.pdf": {
-   "lastChecked": "2026-12-20T14:42:45.837Z",
+   "lastChecked": "2026-12-20T14:47:30.275Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:01.590Z",
    "state": "blocked",
@@ -2496,7 +2508,7 @@
    "note": "The site refused an automated visit (HTTP 403). Check this one by hand."
   },
   "https://www.servicenow.com/docs/bundle/yokohama-it-service-management/page/product/service-level-management/concept/slm-overview-dashboard.html": {
-   "lastChecked": "2026-12-20T14:42:46.274Z",
+   "lastChecked": "2026-12-20T14:47:31.305Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:46.274Z",
    "httpStatus": 200,
@@ -2507,7 +2519,7 @@
    "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
   },
   "https://www.servicenow.com/docs/r/it-service-management/release-management/c_ITILReleaseManagement.html": {
-   "lastChecked": "2026-12-20T14:42:47.099Z",
+   "lastChecked": "2026-12-20T14:47:32.075Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:47.099Z",
    "httpStatus": 200,
@@ -2517,7 +2529,7 @@
    "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
   },
   "https://www.servicenow.com/docs/r/it-service-management/service-level-management/service-level-mgmt-landing-page.html": {
-   "lastChecked": "2026-12-20T14:42:47.136Z",
+   "lastChecked": "2026-12-20T14:47:34.580Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:47.136Z",
    "httpStatus": 200,
@@ -2527,7 +2539,7 @@
    "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
   },
   "https://www.servicenow.com/docs/r/xanadu/servicenow-platform/knowledge-management/create-knowledge-article.html": {
-   "lastChecked": "2026-12-20T14:42:47.746Z",
+   "lastChecked": "2026-12-20T14:47:36.825Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:47.746Z",
    "httpStatus": 200,
@@ -2537,7 +2549,7 @@
    "note": "Very little text came back, so the page is probably built in the browser. Check this one by hand."
   },
   "https://www.servicenow.com/products/itsm.html": {
-   "lastChecked": "2026-12-20T14:42:48.355Z",
+   "lastChecked": "2026-12-20T14:47:49.342Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:02.042Z",
    "state": "blocked",
@@ -2545,7 +2557,7 @@
    "note": "The site refused an automated visit (HTTP 403). Check this one by hand."
   },
   "https://www.servicenow.com/products/project-portfolio-management.html": {
-   "lastChecked": "2026-12-20T14:42:48.514Z",
+   "lastChecked": "2026-12-20T14:47:50.148Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:02.121Z",
    "state": "blocked",
@@ -2553,7 +2565,7 @@
    "note": "The site refused an automated visit (HTTP 403). Check this one by hand."
   },
   "https://www.site24x7.com/help/": {
-   "lastChecked": "2026-12-20T14:42:49.007Z",
+   "lastChecked": "2026-12-20T14:47:50.532Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:02.485Z",
    "httpStatus": 200,
@@ -2564,7 +2576,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/adding-a-monitor.html": {
-   "lastChecked": "2026-12-20T14:42:49.193Z",
+   "lastChecked": "2026-12-20T14:47:50.817Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:02.734Z",
    "httpStatus": 200,
@@ -2575,7 +2587,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/adding-a-monitor/agentless-server-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:49.424Z",
+   "lastChecked": "2026-12-20T14:47:51.293Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:02.923Z",
    "httpStatus": 200,
@@ -2586,7 +2598,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/adding-a-monitor/ipam-subnet.html": {
-   "lastChecked": "2026-12-20T14:42:49.632Z",
+   "lastChecked": "2026-12-20T14:47:51.488Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:03.192Z",
    "httpStatus": 200,
@@ -2597,7 +2609,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/adding-a-monitor/linux-full-stack-agent.html": {
-   "lastChecked": "2026-12-20T14:42:49.638Z",
+   "lastChecked": "2026-12-20T14:47:51.767Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:03.462Z",
    "httpStatus": 200,
@@ -2608,7 +2620,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/adding-a-monitor/webapplication-monitoring-realbrowser.html": {
-   "lastChecked": "2026-12-20T14:42:49.847Z",
+   "lastChecked": "2026-12-20T14:47:51.855Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:03.650Z",
    "httpStatus": 200,
@@ -2619,7 +2631,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/health-check.html": {
-   "lastChecked": "2026-12-20T14:42:50.084Z",
+   "lastChecked": "2026-12-20T14:47:52.242Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:04.109Z",
    "httpStatus": 200,
@@ -2630,7 +2642,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/monitor-groups.html": {
-   "lastChecked": "2026-12-20T14:42:50.532Z",
+   "lastChecked": "2026-12-20T14:47:52.719Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:04.567Z",
    "httpStatus": 200,
@@ -2641,7 +2653,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/server-monitor.html": {
-   "lastChecked": "2026-12-20T14:42:50.978Z",
+   "lastChecked": "2026-12-20T14:47:53.270Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:04.933Z",
    "httpStatus": 200,
@@ -2652,7 +2664,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/user-management.html": {
-   "lastChecked": "2026-12-20T14:42:51.470Z",
+   "lastChecked": "2026-12-20T14:47:53.437Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:05.084Z",
    "httpStatus": 200,
@@ -2663,7 +2675,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/admin/user-management/zoho-directory.html": {
-   "lastChecked": "2026-12-20T14:42:51.960Z",
+   "lastChecked": "2026-12-20T14:47:53.814Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:05.594Z",
    "httpStatus": 200,
@@ -2674,7 +2686,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/api-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:52.451Z",
+   "lastChecked": "2026-12-20T14:47:54.364Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:06.108Z",
    "httpStatus": 200,
@@ -2685,7 +2697,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/getting-started/what-is-a-monitor.html": {
-   "lastChecked": "2026-12-20T14:42:52.896Z",
+   "lastChecked": "2026-12-20T14:47:54.837Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:06.563Z",
    "httpStatus": 200,
@@ -2696,7 +2708,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/kubernetes/deployment.html": {
-   "lastChecked": "2026-12-20T14:42:53.342Z",
+   "lastChecked": "2026-12-20T14:47:55.311Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:07.021Z",
    "httpStatus": 200,
@@ -2707,7 +2719,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/log-management/predefined-alerts.html": {
-   "lastChecked": "2026-12-20T14:42:53.788Z",
+   "lastChecked": "2026-12-20T14:47:55.786Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:07.480Z",
    "httpStatus": 200,
@@ -2718,7 +2730,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/overview.html": {
-   "lastChecked": "2026-12-20T14:42:54.234Z",
+   "lastChecked": "2026-12-20T14:47:56.260Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:07.938Z",
    "httpStatus": 200,
@@ -2729,7 +2741,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/server-metrics/hyper-v-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:54.682Z",
+   "lastChecked": "2026-12-20T14:47:56.736Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:08.397Z",
    "httpStatus": 200,
@@ -2740,7 +2752,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/help/site24x7-control-panel.html": {
-   "lastChecked": "2026-12-20T14:42:55.127Z",
+   "lastChecked": "2026-12-20T14:47:57.210Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:08.857Z",
    "httpStatus": 200,
@@ -2751,7 +2763,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/printer-monitoring.html": {
-   "lastChecked": "2026-12-20T14:42:55.620Z",
+   "lastChecked": "2026-12-20T14:47:57.760Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:09.372Z",
    "httpStatus": 200,
@@ -2762,7 +2774,7 @@
    "removed": 0
   },
   "https://www.site24x7.com/solutions/firmware-updates-using-configlets.html": {
-   "lastChecked": "2026-12-20T14:42:56.065Z",
+   "lastChecked": "2026-12-20T14:47:58.233Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:09.829Z",
    "httpStatus": 200,
@@ -2773,7 +2785,7 @@
    "removed": 0
   },
   "https://www.zabbix.com/documentation/current/en/manual/config/templates_out_of_the_box/network_devices": {
-   "lastChecked": "2026-12-20T14:42:56.511Z",
+   "lastChecked": "2026-12-20T14:47:58.711Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:10.287Z",
    "httpStatus": 200,
@@ -2784,7 +2796,7 @@
    "removed": 0
   },
   "https://www.zabbix.com/documentation/current/en/manual/introduction/features": {
-   "lastChecked": "2026-12-20T14:42:56.626Z",
+   "lastChecked": "2026-12-20T14:47:58.926Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:42:56.626Z",
    "httpStatus": 200,
@@ -2796,7 +2808,7 @@
    "removed": 0
   },
   "https://www.zabbix.com/documentation/current/en/manual/web_monitoring": {
-   "lastChecked": "2026-12-20T14:42:57.001Z",
+   "lastChecked": "2026-12-20T14:47:59.258Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:10.465Z",
    "httpStatus": 200,
@@ -2807,7 +2819,7 @@
    "removed": 0
   },
   "https://www.zabbix.com/integrations/netflow_sflow": {
-   "lastChecked": "2026-12-20T14:42:57.094Z",
+   "lastChecked": "2026-12-20T14:47:59.635Z",
    "lastChanged": null,
    "firstSeen": "2026-12-20T14:18:10.800Z",
    "httpStatus": 200,
