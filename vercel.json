@@ -1,6 +1,8 @@
 {
   "cleanUrls": true,
   "headers": [
+    { "source": "/(index.html)?", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/assets/(app.js|styles.css)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },

@@ -61,7 +61,10 @@ function bind() {
     var b = e.target.closest && e.target.closest("[data-v]");
     if (b) openDrawer(b.getAttribute("data-v"), +b.getAttribute("data-i"));
   };
-  $("xlsx").onclick = exportXlsx; $("xlsx2").onclick = exportXlsx; $("dsObs").onclick = function () { exportDatasheet("obs"); }; $("dsItsm").onclick = function () { exportDatasheet("itsm"); }; $("dsObs2").onclick = function () { exportDatasheet("obs"); }; $("dsItsm2").onclick = function () { exportDatasheet("itsm"); };
+  function bind(id, fn) { var el = $(id); if (el) el.onclick = fn; }
+  bind("xlsx", exportXlsx); bind("xlsx2", exportXlsx);
+  bind("dsObs", function () { exportDatasheet("obs"); }); bind("dsItsm", function () { exportDatasheet("itsm"); });
+  bind("dsObs2", function () { exportDatasheet("obs"); }); bind("dsItsm2", function () { exportDatasheet("itsm"); });
   $("fresh").onclick = function (e) { e.preventDefault(); S.tab = "sources"; S.srcFilter = ""; render(); };
 }
 
@@ -236,7 +239,7 @@ function openDrawer(vid, i) {
 /* ---------- Excel export (built in the browser, nothing is uploaded) ---------- */
 var XL_COL = { Y: ["FFE2F4E5", "FF1E7B34"], P: ["FFFFF1DB", "FF9A5B00"], N: ["FFFBE4E1", "FFB3261E"], T: ["FFFFFFFF", "FF14171F"], U: ["FFEEEEEE", "FF666666"] };
 function exportXlsx() {
-  var btns = [$("xlsx"), $("xlsx2")], old = btns.map(function (b) { return b.innerHTML; });
+  var btns = [$("xlsx"), $("xlsx2")].filter(Boolean), old = btns.map(function (b) { return b.innerHTML; });
   btns.forEach(function (b) { b.disabled = true; b.textContent = "Building Excel…"; });
   loadScript("assets/vendor/exceljs.min.js").then(buildXlsx).catch(function (e) { alert("Excel export failed: " + e.message); }).then(function () {
     btns.forEach(function (b, i) { b.disabled = false; b.innerHTML = old[i]; });
@@ -307,7 +310,7 @@ function buildXlsx() {
 
 
 function exportDatasheet(key) {
-  var btns = [$("dsObs"), $("dsItsm"), $("dsObs2"), $("dsItsm2")], old = btns.map(function (b) { return b.innerHTML; });
+  var btns = [$("dsObs"), $("dsItsm"), $("dsObs2"), $("dsItsm2")].filter(Boolean), old = btns.map(function (b) { return b.innerHTML; });
   btns.forEach(function (b) { b.disabled = true; b.textContent = "Building PDF…"; });
   loadScript("assets/vendor/pdf-lib.min.js").then(function () { return loadScript("assets/vendor/fontkit.umd.min.js"); })
     .then(function () { return buildDatasheet(key); }).catch(function (e) { alert("Datasheet export failed: " + e.message); }).then(function () {
