@@ -61,7 +61,7 @@ function bind() {
     var b = e.target.closest && e.target.closest("[data-v]");
     if (b) openDrawer(b.getAttribute("data-v"), +b.getAttribute("data-i"));
   };
-  $("xlsx").onclick = exportXlsx; $("xlsx2").onclick = exportXlsx;
+  $("xlsx").onclick = exportXlsx; $("xlsx2").onclick = exportXlsx; $("ds").onclick = exportDatasheet; $("ds2").onclick = exportDatasheet;
   $("fresh").onclick = function (e) { e.preventDefault(); S.tab = "sources"; S.srcFilter = ""; render(); };
 }
 
@@ -304,6 +304,53 @@ function buildXlsx() {
     var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     var a = document.createElement("a"), u = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
     a.href = u; a.download = "Motadata-" + line().label.replace(/[^A-Za-z0-9]+/g, "") + "-comparison-" + stamp + ".xlsx";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  });
+}
+
+function exportDatasheet() {
+  var btns = [$("ds"), $("ds2")], old = btns.map(function (b) { return b.innerHTML; });
+  btns.forEach(function (b) { b.disabled = true; b.textContent = "Building datasheet…"; });
+  loadScript("assets/vendor/exceljs.min.js").then(buildDatasheet).catch(function (e) { alert("Datasheet export failed: " + e.message); }).then(function () {
+    btns.forEach(function (b, i) { b.disabled = false; b.innerHTML = old[i]; });
+  });
+}
+function buildDatasheet() {
+  var wb = new ExcelJS.Workbook(); wb.creator = "Motadata datasheet"; wb.created = new Date();
+  function solid(c) { return { type: "pattern", pattern: "solid", fgColor: { argb: c } }; }
+  var AV = { Y: "Yes", P: "Partial", T: "Specification" };
+  ["obs", "itsm"].forEach(function (key) {
+    var L = D.lines[key], m = L.vendors.filter(function (v) { return v.mot; })[0];
+    var ws = wb.addWorksheet(L.label, { views: [{ state: "frozen", ySplit: 2 }] });
+    ws.getColumn(1).width = 52; ws.getColumn(2).width = 16; ws.getColumn(3).width = 80; ws.getColumn(4).width = 34;
+    ws.mergeCells(1, 1, 1, 4);
+    var t = ws.getCell(1, 1); t.value = m.name + ": Product Datasheet"; t.font = { bold: true, size: 14 };
+    var hr = ws.addRow(["Capability", "Availability", "Details", "Source"]);
+    hr.eachCell(function (c) { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = solid("FF111111"); });
+    var last = null;
+    L.caps.forEach(function (k, i) {
+      var x = m.cells[i], st = x[0];
+      if (st !== "Y" && st !== "P" && st !== "T") return;
+      if (k.cat !== last) {
+        var cr = ws.addRow([k.cat]); ws.mergeCells(cr.number, 1, cr.number, 4);
+        var cc = cr.getCell(1); cc.font = { bold: true, color: { argb: "FFFFFFFF" } }; cc.fill = solid("FFFF6A13"); last = k.cat;
+      }
+      var det = (st === "T" && x[3]) ? x[3] : x[1];
+      det = String(det || "").replace(/^(Per your sheet|User-supplied comparison sheet):\s*/i, "");
+      var r = ws.addRow([k.name, AV[st], det, safeUrl(x[2]) ? "Open source page" : "Motadata team sheet"]);
+      r.eachCell({ includeEmpty: true }, function (c) { c.alignment = { vertical: "top", wrapText: true }; });
+      var col = XL_COL[st], a = r.getCell(2);
+      if (st !== "T") { a.fill = solid(col[0]); a.font = { bold: true, color: { argb: col[1] } }; }
+      if (safeUrl(x[2])) r.getCell(4).value = { text: "Open source page", hyperlink: x[2] };
+      if (safeUrl(x[2])) r.getCell(4).font = { color: { argb: "FF0563C1" }, underline: true };
+    });
+    var fr = ws.addRow([""]); fr = ws.addRow(["Capabilities are taken from Motadata's official documentation and product pages where a source link is shown; rows marked 'Motadata team sheet' come from Motadata's internal comparison sheet. Partial means only part of the capability is documented. Pricing is not included. Generated " + new Date().toLocaleDateString("en-IN", { dateStyle: "long" }) + "."]);
+    ws.mergeCells(fr.number, 1, fr.number, 4); fr.getCell(1).font = { italic: true, size: 10, color: { argb: "FF666666" } }; fr.getCell(1).alignment = { wrapText: true, vertical: "top" }; fr.height = 42;
+  });
+  return wb.xlsx.writeBuffer().then(function (buf) {
+    var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    var a = document.createElement("a"), u = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    a.href = u; a.download = "Motadata-ObserveOps-ServiceOps-datasheet-" + stamp + ".xlsx";
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
   });
 }
