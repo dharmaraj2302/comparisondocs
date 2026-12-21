@@ -62,7 +62,7 @@ function bind() {
     if (b) openDrawer(b.getAttribute("data-v"), +b.getAttribute("data-i"));
   };
   function bind(id, fn) { var el = $(id); if (el) el.onclick = fn; }
-  bind("xlsx", exportXlsx); bind("xlsx2", exportXlsx);
+  bind("xlsx", exportXlsx); bind("xlsx2", exportXlsx); bind("cmpPdf", exportComparisonPdf);
   var dsTab = $("tab-datasheet") || document.createElement("div");
   dsTab.onclick = function (e) {
     var l = e.target.closest && e.target.closest("[data-l]"); if (l) { S.ds.line = l.getAttribute("data-l"); S.ds.mods = {}; drawDatasheetTab(); return; }
@@ -255,8 +255,7 @@ function exportXlsx() {
   });
 }
 function buildXlsx() {
-  var all = vendors(), picked = all.filter(function (v) { return !v.mot && S.sel[v.id]; });
-  var av = picked.length ? all.filter(function (v) { return v.mot || S.sel[v.id]; }) : all;
+  var av = activeVendors();
   var caps = line().caps, ld = leads(av), wb = new ExcelJS.Workbook(), mot = av[0];
   wb.creator = "Motadata comparison"; wb.created = new Date();
   var comp = av.slice(1), nc = av.length + 1;
@@ -266,7 +265,7 @@ function buildXlsx() {
   var ws = wb.addWorksheet("Feature Comparison", { views: [{ state: "frozen", ySplit: 2 }] });
   ws.getColumn(1).width = 52; for (var k = 2; k <= nc; k++) ws.getColumn(k).width = nc > 3 ? 40 : 48;
   ws.mergeCells(1, 1, 1, nc);
-  var t = ws.getCell(1, 1); t.value = "Feature Comparison: " + mot.name + " vs " + comp.map(function (v) { return v.name; }).join(", "); t.font = { bold: true, size: 14 };
+  var t = ws.getCell(1, 1); t.value = comp.length ? "Feature Comparison: " + mot.name + " vs " + comp.map(function (v) { return v.name; }).join(", ") : mot.name + " Feature Sheet"; t.font = { bold: true, size: 14 };
   var hr = ws.addRow(["Dimension"].concat(av.map(function (v) { return v.name; })));
   hr.eachCell(function (c) { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = solid("FF111111"); });
   var lastCat = null, n = 0;
@@ -298,6 +297,7 @@ function buildXlsx() {
   var kh = wk.addRow(["Area", "Strongest point for " + mot.name]);
   kh.eachCell(function (c) { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = solid("FF111111"); });
   var cats = []; caps.forEach(function (k) { if (S.cats[k.cat] && cats.indexOf(k.cat) < 0) cats.push(k.cat); });
+  if (!comp.length) { wb.removeWorksheet(wk.id); return writeOut(); }
   cats.forEach(function (cat) {
     var items = [];
     caps.forEach(function (k, i) {
@@ -309,12 +309,13 @@ function buildXlsx() {
     r.eachCell({ includeEmpty: true }, function (c) { c.alignment = { vertical: "top", wrapText: true }; });
   });
 
-  return wb.xlsx.writeBuffer().then(function (buf) {
+  return writeOut();
+  function writeOut() { return wb.xlsx.writeBuffer().then(function (buf) {
     var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     var a = document.createElement("a"), u = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
     a.href = u; a.download = "Motadata-" + line().label.replace(/[^A-Za-z0-9]+/g, "") + "-comparison-" + stamp + ".xlsx";
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-  });
+  }); }
 }
 
 
@@ -366,13 +367,21 @@ function exportDatasheet() {
     });
 }
 
+function exportComparisonPdf() {
+  var btn = $("cmpPdf"), old = btn ? btn.innerHTML : ""; if (btn) { btn.disabled = true; btn.textContent = "Building PDF…"; }
+  var av = activeVendors();
+  var cmp = { av: av, cats: S.cats, q: S.q, lead: S.lead, ld: leads(av) };
+  loadScript("assets/vendor/pdf-lib.min.js").then(function () { return loadScript("assets/vendor/fontkit.umd.min.js"); })
+    .then(function () { return buildDatasheet(S.line, [], cmp); }).catch(function (e) { alert("PDF export failed: " + e.message); }).then(function () { if (btn) { btn.disabled = false; btn.innerHTML = old; } });
+}
+
 /* ---------- PDF ---------- */
-function buildDatasheet(key, ids) {
-  if (!ids.length) return Promise.resolve();
+function buildDatasheet(key, ids, cmp) {
+  if (!cmp && !ids.length) return Promise.resolve();
   var P = PDFLib, rgb = P.rgb, CORAL = rgb(242 / 255, 88 / 255, 86 / 255), TINT = rgb(1, 0.953, 0.949), GREY = rgb(0.941, 0.941, 0.941), INK = rgb(0.13, 0.13, 0.13), MUTE = rgb(0.45, 0.45, 0.45), LINE = rgb(0.89, 0.89, 0.89), WHITE = rgb(1, 1, 1), BLUE = rgb(0.02, 0.39, 0.76);
   var PW = 595.28, PH = 841.89, MX = 37, TW = PW - 2 * MX, COLX = 460, BANNER_H = 211, FOOT_H = 62;
   function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("Missing " + u); return r.arrayBuffer(); }); }
-  var L = DS[key], plan = dsPlan(key, ids), mv = motV(key), caps = D.lines[key].caps;
+  var L = cmp ? null : DS[key], plan = cmp ? null : dsPlan(key, ids), mv = motV(key), caps = D.lines[key].caps;
   return Promise.all(["Inter-Regular.ttf", "Inter-SemiBold.ttf", "Poppins-Medium.ttf", "banner.png", "logo.png", "qr.png"].map(function (f) { return get("assets/pdf/" + f); })).then(function (b) {
     return P.PDFDocument.create().then(function (doc) {
       doc.registerFontkit(window.fontkit);
@@ -469,6 +478,51 @@ function buildDatasheet(key, ids) {
           });
           y -= 14;
         }
+        if (cmp) {
+          var mot = cmp.av[0], comp = cmp.av.slice(1), GR = 3, groups = [];
+          if (!comp.length) groups.push([]); else for (var gi0 = 0; gi0 < comp.length; gi0 += GR) groups.push(comp.slice(gi0, gi0 + GR));
+          var DARK = rgb(0.07, 0.07, 0.07), FILL = { Y: rgb(0.886, 0.957, 0.898), P: rgb(1, 0.945, 0.859), N: rgb(0.984, 0.894, 0.882) }, TXT = { Y: rgb(0.118, 0.482, 0.204), P: rgb(0.604, 0.357, 0), N: rgb(0.702, 0.149, 0.118) };
+          banner(D.lines[key].label + " Comparison", mot.name + " vs " + (comp.length ? comp.map(function (v) { return v.name; }).join(", ") : "no competitors selected") + "  |  " + new Date().toLocaleDateString("en-IN", { dateStyle: "long" }));
+          /* legend */
+          var lx = MX; [["Yes", FILL.Y, TXT.Y, "documented"], ["Partial", FILL.P, TXT.P, "add-on, separate product or higher edition"], ["Not documented", FILL.N, TXT.N, "not found in the vendor's documentation"]].forEach(function (g) {
+            var lw = fB.widthOfTextAtSize(g[0], 7) + 10; page.drawRectangle({ x: lx, y: y - 10, width: lw, height: 12, color: g[1] }); page.drawText(g[0], { x: lx + 5, y: y - 7, size: 7, font: fB, color: g[2] });
+            var dw = fR.widthOfTextAtSize(g[3], 6.8); page.drawText(g[3], { x: lx + lw + 4, y: y - 7, size: 6.8, font: fR, color: MUTE }); lx += lw + dw + 16;
+          });
+          y -= 24;
+          var ldArr = cmp.lead ? cmp.ld : null, FEATW = 138;
+          groups.forEach(function (grp, gi) {
+            var cols = [mot].concat(grp), CW = (TW - FEATW) / cols.length;
+            if (groups.length > 1) { if (y - 70 < 40) newPage(); page.drawText("Part " + (gi + 1) + " of " + groups.length + ": " + clean(mot.name) + " vs " + clean(grp.map(function (v) { return v.name; }).join(", ")), { x: MX, y: y - 9, size: 9, font: fH, color: CORAL }); y -= 20; }
+            function head() {
+              var lines = cols.map(function (v) { return wrap(v.name, fB, 7, CW - 8).slice(0, 3); }), hh = Math.max.apply(null, lines.map(function (l) { return l.length; })) * 8.6 + 8;
+              page.drawRectangle({ x: MX, y: y - hh, width: FEATW, height: hh, color: GREY });
+              page.drawText("Features", { x: MX + 5, y: y - hh / 2 - 2.5, size: 7.5, font: fB, color: INK });
+              cols.forEach(function (v, i) {
+                page.drawRectangle({ x: MX + FEATW + i * CW, y: y - hh, width: CW, height: hh, color: i === 0 ? CORAL : DARK });
+                lines[i].forEach(function (ln, j) { centred(ln, fB, 7, y - 9.5 - j * 8.6, WHITE, MX + FEATW + i * CW, CW); });
+              });
+              y -= hh;
+            }
+            if (y - 60 < 40) newPage(); head();
+            var lastCat = null;
+            caps.forEach(function (k, ri) {
+              if (!cmp.cats[k.cat]) return; if (cmp.q && k.name.toLowerCase().indexOf(cmp.q) < 0) return; if (ldArr && !ldArr[ri]) return;
+              var cells = cols.map(function (v) { var x = v.cells[ri], t = clean(lab(x)); return { st: x[0], lines: wrap(t, fR, 6.8, CW - 8) }; });
+              var fl = wrap(k.name, fR, 7.5, FEATW - 10), h = Math.max(fl.length * 9.6, Math.max.apply(null, cells.map(function (c) { return c.lines.length; })) * 8.6) + 8;
+              var bandH = k.cat !== lastCat ? 14 : 0;
+              if (y - h - bandH < 40) { newPage(); head(); lastCat = null; bandH = 14; }
+              if (k.cat !== lastCat) { page.drawRectangle({ x: MX, y: y - 14, width: TW, height: 14, color: CORAL }); page.drawText(titleCase(k.cat), { x: MX + 5, y: y - 10, size: 7.5, font: fB, color: WHITE }); y -= 14; lastCat = k.cat; }
+              fl.forEach(function (ln, j) { page.drawText(ln, { x: MX + 5, y: y - 10 - j * 9.6, size: 7.5, font: fR, color: INK }); });
+              cells.forEach(function (c, i) {
+                var cx = MX + FEATW + i * CW;
+                if (FILL[c.st]) page.drawRectangle({ x: cx + 0.5, y: y - h + 0.5, width: CW - 1, height: h - 1, color: FILL[c.st] });
+                c.lines.forEach(function (ln, j) { centred(ln, FILL[c.st] ? fB : fR, 6.8, y - 9.5 - j * 8.6, TXT[c.st] || INK, cx, CW); });
+              });
+              y -= h; page.drawLine({ start: { x: MX, y: y }, end: { x: PW - MX, y: y }, thickness: 0.4, color: LINE });
+            });
+            y -= 16;
+          });
+        } else {
         var date = new Date().toLocaleDateString("en-IN", { dateStyle: "long" });
         var names = L.modules.filter(function (m) { return plan.sel[m.id]; });
         banner(D.lines[key].label + " Datasheet", "Modules: " + names.map(function (m) { return m.name; }).join(", ") + "  |  " + date);
@@ -488,7 +542,8 @@ function buildDatasheet(key, ids) {
         moduleHead("Integrations", "How the selected modules connect to other tools");
         L.intCats.forEach(function (c) { section(c, rowsFor(c), "Availability"); });
         callout("Highlight: integrations", once(plan.integ));
-        var note = wrap("Yes = documented. Partial = only part of the capability is documented. Info = a specification or value rather than a yes/no feature. Based on Motadata's official documentation and product pages, and the Motadata team's own comparison sheet. Pricing is not included.", fR, 6.8, TW);
+        }
+        var note = wrap(cmp ? "Not documented means the feature was not found in the vendor's official documentation pages that were read; it is not proof that the feature is absent. Pricing is intentionally not compared. Sources last checked " + fmt(ST.generatedAt) + ". Open the web comparison for the source link behind every cell." : "Yes = documented. Partial = only part of the capability is documented. Info = a specification or value rather than a yes/no feature. Based on Motadata's official documentation and product pages, and the Motadata team's own comparison sheet. Pricing is not included.", fR, 6.8, TW);
         if (y - note.length * 8.5 - 30 < 40) newPage();
         note.forEach(function (ln) { page.drawText(ln, { x: MX, y: y - 7, size: 6.8, font: fR, color: MUTE }); y -= 8.5; });
         y -= 12;
@@ -510,11 +565,11 @@ function buildDatasheet(key, ids) {
         ["www.motadata.com", "India: 1800 889 1915 (Toll-free), sales@motadata.com", "(c) " + new Date().getFullYear() + " Mindarray Systems Limited. All rights reserved."].forEach(function (t, i) { page.drawText(t, { x: 140, y: FOOT_H - 21 - i * 10.5, size: 7, font: fR, color: WHITE }); });
         var qh = 52, qw = qh * imgQr.width / imgQr.height;
         page.drawImage(imgQr, { x: PW - MX - qw + 4, y: (FOOT_H - qh) / 2, width: qw, height: qh });
-        doc.setTitle("Motadata " + D.lines[key].label + " Datasheet"); doc.setAuthor("Motadata");
+        doc.setTitle("Motadata " + D.lines[key].label + (cmp ? " Comparison" : " Datasheet")); doc.setAuthor("Motadata");
         return doc.save().then(function (bytes) {
           var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
           var a = document.createElement("a"), u = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-          a.href = u; a.download = "Motadata-" + D.lines[key].label + "-datasheet-" + stamp + ".pdf";
+          a.href = u; a.download = "Motadata-" + D.lines[key].label + (cmp ? "-comparison-" : "-datasheet-") + stamp + ".pdf";
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
         });
       });
