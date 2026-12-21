@@ -26,7 +26,7 @@
       <h1>Motadata comparison</h1>
       <p>ObserveOps and ServiceOps against similar tools. Every verdict links to the vendor page it came from.</p>
     </div>
-    <a class="fresh" id="fresh" href="#sources" aria-live="polite">Loading…</a>
+    <div class="top-act"><button class="xl" id="xlsx" type="button" title="Download the current comparison as an Excel workbook">&#11015; Download Excel</button><a class="fresh" id="fresh" href="#sources" aria-live="polite">Loading…</a></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <button data-tab="compare" class="on">Compare</button>
@@ -60,6 +60,7 @@
 
   <main>
     <section id="tab-compare">
+      <div class="exbar"><button class="xl" id="xlsx2" type="button">&#11015; Download this comparison as Excel</button><span class="note" id="xlNote">Uses the product line, competitors and categories selected on the left.</span></div>
       <div class="legend" id="legend"></div>
       <div class="kpis" id="kpis"></div>
       <div class="tablewrap"><table id="tbl"></table></div>

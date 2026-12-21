@@ -61,6 +61,7 @@ function bind() {
     var b = e.target.closest && e.target.closest("[data-v]");
     if (b) openDrawer(b.getAttribute("data-v"), +b.getAttribute("data-i"));
   };
+  $("xlsx").onclick = exportXlsx; $("xlsx2").onclick = exportXlsx;
   $("fresh").onclick = function (e) { e.preventDefault(); S.tab = "sources"; S.srcFilter = ""; render(); };
 }
 
@@ -230,6 +231,112 @@ function openDrawer(vid, i) {
   if (v.ev === "user") h += '<div class="box">Taken from the team\'s own comparison sheet and not yet re-checked against the vendor documentation.</div>';
   if (x[0] === "N") h += '<div class="box gap">"Not documented" means it was not found in the pages reviewed. It does not prove the feature is missing.</div>';
   $("drawerBody").innerHTML = h; $("drawer").classList.remove("hidden");
+}
+
+/* ---------- Excel export (built in the browser, nothing is uploaded) ---------- */
+var XL_COL = { Y: ["FFE2F4E5", "FF1E7B34"], P: ["FFFFF1DB", "FF9A5B00"], N: ["FFFBE4E1", "FFB3261E"], T: ["FFFFFFFF", "FF14171F"], U: ["FFEEEEEE", "FF666666"] };
+function loadScript(src) {
+  return new Promise(function (ok, bad) { if (window.ExcelJS) return ok(); var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error("Could not load the Excel library")); }; document.head.appendChild(s); });
+}
+function exportXlsx() {
+  var btns = [$("xlsx"), $("xlsx2")], old = btns.map(function (b) { return b.innerHTML; });
+  btns.forEach(function (b) { b.disabled = true; b.textContent = "Building Excel…"; });
+  loadScript("assets/vendor/exceljs.min.js").then(buildXlsx).catch(function (e) { alert("Excel export failed: " + e.message); }).then(function () {
+    btns.forEach(function (b, i) { b.disabled = false; b.innerHTML = old[i]; });
+  });
+}
+function buildXlsx() {
+  var all = vendors(), picked = all.filter(function (v) { return !v.mot && S.sel[v.id]; });
+  var av = picked.length ? all.filter(function (v) { return v.mot || S.sel[v.id]; }) : all;
+  var caps = line().caps, ld = leads(av), wb = new ExcelJS.Workbook();
+  wb.creator = "Motadata comparison"; wb.created = new Date();
+  var thin = { style: "thin", color: { argb: "FFE1E5EC" } }, box = { top: thin, left: thin, bottom: thin, right: thin };
+  function head(row) { row.eachCell(function (c) { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF111111" } }; c.alignment = { vertical: "middle", wrapText: true }; c.border = box; }); row.height = 22; }
+
+  /* 1. Comparison */
+  var ws = wb.addWorksheet("Comparison", { views: [{ state: "frozen", xSplit: 2, ySplit: 1 }] });
+  var cols = [{ header: "Category", width: 24 }, { header: "Feature", width: 38 }];
+  av.forEach(function (v) { cols.push({ header: v.name, width: 16 }); cols.push({ header: v.name + " - what the source says", width: 46 }); });
+  ws.columns = cols; head(ws.getRow(1));
+  var n = 0, lastCat = null;
+  caps.forEach(function (k, i) {
+    if (!S.cats[k.cat]) return;
+    if (S.q && k.name.toLowerCase().indexOf(S.q) < 0) return;
+    if (S.lead && !ld[i]) return;
+    var vals = [k.cat, k.name];
+    av.forEach(function (v) { var x = v.cells[i]; vals.push(lab(x)); vals.push(x[1] && x[1] !== lab(x) ? x[1] : ""); });
+    var r = ws.addRow(vals); n++;
+    r.getCell(1).font = { bold: true, color: { argb: lastCat === k.cat ? "FF999999" : "FFD9540A" } }; lastCat = k.cat;
+    r.getCell(2).font = { bold: true };
+    av.forEach(function (v, j) {
+      var x = v.cells[i], st = XL_COL[x[0]] || XL_COL.U, c = r.getCell(3 + j * 2), f = r.getCell(4 + j * 2);
+      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: st[0] } };
+      c.font = { bold: true, color: { argb: st[1] } };
+      if (safeUrl(x[2])) c.value = { text: lab(x), hyperlink: x[2], tooltip: "Open the vendor page" }, c.font = { bold: true, underline: true, color: { argb: st[1] } };
+      c.alignment = { vertical: "top", wrapText: true }; f.alignment = { vertical: "top", wrapText: true }; f.font = { color: { argb: "FF444444" }, size: 10 };
+    });
+    r.eachCell({ includeEmpty: true }, function (c) { c.border = box; if (!c.alignment) c.alignment = { vertical: "top", wrapText: true }; });
+  });
+  ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: cols.length } };
+
+  /* 2. Where Motadata leads */
+  var wl = wb.addWorksheet("Where Motadata leads", { views: [{ state: "frozen", ySplit: 1 }] });
+  wl.columns = [{ header: "Category", width: 24 }, { header: "Feature", width: 40 }, { header: "Competitor", width: 24 }, { header: "Their status", width: 18 }, { header: "What the source says", width: 70 }];
+  head(wl.getRow(1));
+  caps.forEach(function (k, i) {
+    if (!S.cats[k.cat] || !ld[i]) return;
+    av.slice(1).forEach(function (v) {
+      var x = v.cells[i]; if (x[0] !== "N" && x[0] !== "P") return;
+      var r = wl.addRow([k.cat, k.name, v.name, lab(x), x[1] && x[1] !== lab(x) ? x[1] : ""]), st = XL_COL[x[0]];
+      r.getCell(4).fill = { type: "pattern", pattern: "solid", fgColor: { argb: st[0] } }; r.getCell(4).font = { bold: true, color: { argb: st[1] } };
+      r.eachCell({ includeEmpty: true }, function (c) { c.border = box; c.alignment = { vertical: "top", wrapText: true }; });
+    });
+  });
+
+  /* 3. Editions (no pricing) */
+  var we = wb.addWorksheet("Editions");
+  we.columns = [{ header: "Product", width: 26 }, { header: "Edition", width: 28 }, { header: "What it includes", width: 90 }, { header: "Source", width: 50 }]; head(we.getRow(1));
+  av.forEach(function (v) {
+    var e = D.editions[v.id] || [];
+    e.forEach(function (x) {
+      var r = we.addRow([v.name, x.name, x.desc, safeUrl(x.url) ? { text: x.url, hyperlink: x.url } : ""]);
+      r.eachCell({ includeEmpty: true }, function (c) { c.border = box; c.alignment = { vertical: "top", wrapText: true }; });
+    });
+  });
+
+  /* 4. Sources */
+  var wsrc = wb.addWorksheet("Sources");
+  wsrc.columns = [{ header: "Product", width: 26 }, { header: "Feature", width: 40 }, { header: "Status", width: 16 }, { header: "Source page", width: 80 }, { header: "Last checked", width: 22 }, { header: "Page state", width: 16 }]; head(wsrc.getRow(1));
+  av.forEach(function (v) {
+    caps.forEach(function (k, i) {
+      if (!S.cats[k.cat]) return; var x = v.cells[i]; if (!safeUrl(x[2])) return; var s = ST.urls[x[2]];
+      var r = wsrc.addRow([v.name, k.name, lab(x), { text: x[2], hyperlink: x[2] }, s ? fmt(s.lastChecked) : "", s ? ({ ok: "Unchanged", changed: "Changed", broken: "Not loading", blocked: "Check by hand", thin: "Check by hand" }[s.state] || s.state) : ""]);
+      r.eachCell({ includeEmpty: true }, function (c) { c.border = box; c.alignment = { vertical: "top", wrapText: true }; });
+    });
+  });
+
+  /* 5. Read me */
+  var wn = wb.addWorksheet("Read me"); wn.getColumn(1).width = 120;
+  var now = new Date().toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" });
+  [
+    ["Motadata " + line().label + " comparison"],
+    ["Generated " + now + ". Sources last checked " + fmt(ST.generatedAt) + "."],
+    ["Compared: " + av.map(function (v) { return v.name; }).join(", ")],
+    [n + " feature rows on the Comparison sheet" + (picked.length ? "" : " (no competitor was selected, so every competitor is included)") + "."],
+    [""],
+    ["Colour code"],
+    ["Yes (green): documented as included. Partial (amber): add-on, separate product or higher edition. Not documented (red): not found in the vendor documentation pages that were read. This is not proof that the feature is absent."],
+    ["Each status cell links to the official vendor page the verdict came from. Information comes from vendor documentation and product pages only. Pricing is intentionally not compared."],
+    ["Vendors change their products. Check the linked page before quoting a row to a customer."],
+    ["Some ServiceNow cells rely on product pages or PDFs because the documentation site could not always be read, so treat those as weaker evidence."]
+  ].forEach(function (a, i) { var r = wn.addRow(a); r.getCell(1).alignment = { wrapText: true, vertical: "top" }; if (i === 0) r.getCell(1).font = { bold: true, size: 16, color: { argb: "FFD9540A" } }; if (i === 5) r.getCell(1).font = { bold: true }; });
+
+  return wb.xlsx.writeBuffer().then(function (buf) {
+    var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    var a = document.createElement("a"), u = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    a.href = u; a.download = "Motadata-" + line().label.replace(/[^A-Za-z0-9]+/g, "") + "-comparison-" + stamp + ".xlsx";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  });
 }
 function closeDrawer() { $("drawer").classList.add("hidden"); }
 })();
