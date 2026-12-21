@@ -61,7 +61,7 @@ function bind() {
     var b = e.target.closest && e.target.closest("[data-v]");
     if (b) openDrawer(b.getAttribute("data-v"), +b.getAttribute("data-i"));
   };
-  $("xlsx").onclick = exportXlsx; $("xlsx2").onclick = exportXlsx; $("ds").onclick = exportDatasheet; $("ds2").onclick = exportDatasheet;
+  $("xlsx").onclick = exportXlsx; $("xlsx2").onclick = exportXlsx; $("dsObs").onclick = function () { exportDatasheet("obs"); }; $("dsItsm").onclick = function () { exportDatasheet("itsm"); }; $("dsObs2").onclick = function () { exportDatasheet("obs"); }; $("dsItsm2").onclick = function () { exportDatasheet("itsm"); };
   $("fresh").onclick = function (e) { e.preventDefault(); S.tab = "sources"; S.srcFilter = ""; render(); };
 }
 
@@ -306,11 +306,11 @@ function buildXlsx() {
 }
 
 
-function exportDatasheet() {
-  var btns = [$("ds"), $("ds2")], old = btns.map(function (b) { return b.innerHTML; });
+function exportDatasheet(key) {
+  var btns = [$("dsObs"), $("dsItsm"), $("dsObs2"), $("dsItsm2")], old = btns.map(function (b) { return b.innerHTML; });
   btns.forEach(function (b) { b.disabled = true; b.textContent = "Building PDF…"; });
   loadScript("assets/vendor/pdf-lib.min.js").then(function () { return loadScript("assets/vendor/fontkit.umd.min.js"); })
-    .then(buildDatasheet).catch(function (e) { alert("Datasheet export failed: " + e.message); }).then(function () {
+    .then(function () { return buildDatasheet(key); }).catch(function (e) { alert("Datasheet export failed: " + e.message); }).then(function () {
       btns.forEach(function (b, i) { b.disabled = false; b.innerHTML = old[i]; });
     });
 }
@@ -321,7 +321,7 @@ function loadScript(src) {
     var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error("Could not load " + key)); }; document.head.appendChild(s);
   });
 }
-function buildDatasheet() {
+function buildDatasheet(only) {
   var P = PDFLib, rgb = P.rgb, CORAL = rgb(242 / 255, 88 / 255, 86 / 255), GREY = rgb(0.941, 0.941, 0.941), INK = rgb(0.13, 0.13, 0.13), MUTE = rgb(0.45, 0.45, 0.45), LINE = rgb(0.89, 0.89, 0.89), WHITE = rgb(1, 1, 1);
   var PW = 595.28, PH = 841.89, MX = 37, TW = PW - 2 * MX, COLX = 460, BANNER_H = 211, FOOT_H = 62;
   function get(u, bin) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("Missing " + u); return r.arrayBuffer(); }); }
@@ -378,7 +378,7 @@ function buildDatasheet() {
           y -= 14;
         }
         var date = new Date().toLocaleDateString("en-IN", { dateStyle: "long" });
-        ["obs", "itsm"].forEach(function (key) {
+        [only].forEach(function (key) {
           var L = D.lines[key], m = L.vendors.filter(function (v) { return v.mot; })[0], cats = [], by = {};
           banner(L.label + " Datasheet", "Product capabilities  |  " + date);
           L.caps.forEach(function (k, i) {
@@ -414,11 +414,11 @@ function buildDatasheet() {
         ["www.motadata.com", "India: 1800 889 1915 (Toll-free), sales@motadata.com", "(c) " + new Date().getFullYear() + " Mindarray Systems Limited. All rights reserved."].forEach(function (t, i) { page.drawText(t, { x: 140, y: FOOT_H - 21 - i * 10.5, size: 7, font: fR, color: WHITE }); });
         var qh = 52, qw = qh * imgQr.width / imgQr.height;
         page.drawImage(imgQr, { x: PW - MX - qw + 4, y: (FOOT_H - qh) / 2, width: qw, height: qh });
-        doc.setTitle("Motadata ObserveOps and ServiceOps Datasheet"); doc.setAuthor("Motadata");
+        doc.setTitle("Motadata " + D.lines[only].label + " Datasheet"); doc.setAuthor("Motadata");
         return doc.save().then(function (bytes) {
           var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
           var a = document.createElement("a"), u = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-          a.href = u; a.download = "Motadata-ObserveOps-ServiceOps-datasheet-" + stamp + ".pdf";
+          a.href = u; a.download = "Motadata-" + D.lines[only].label + "-datasheet-" + stamp + ".pdf";
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
         });
       });
