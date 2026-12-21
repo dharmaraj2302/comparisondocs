@@ -248,88 +248,57 @@ function exportXlsx() {
 function buildXlsx() {
   var all = vendors(), picked = all.filter(function (v) { return !v.mot && S.sel[v.id]; });
   var av = picked.length ? all.filter(function (v) { return v.mot || S.sel[v.id]; }) : all;
-  var caps = line().caps, ld = leads(av), wb = new ExcelJS.Workbook();
+  var caps = line().caps, ld = leads(av), wb = new ExcelJS.Workbook(), mot = av[0];
   wb.creator = "Motadata comparison"; wb.created = new Date();
-  var thin = { style: "thin", color: { argb: "FFE1E5EC" } }, box = { top: thin, left: thin, bottom: thin, right: thin };
-  function head(row) { row.eachCell(function (c) { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF111111" } }; c.alignment = { vertical: "middle", wrapText: true }; c.border = box; }); row.height = 22; }
+  var comp = av.slice(1), nc = av.length + 1;
+  function solid(c) { return { type: "pattern", pattern: "solid", fgColor: { argb: c } }; }
 
-  /* 1. Comparison */
-  var ws = wb.addWorksheet("Comparison", { views: [{ state: "frozen", xSplit: 2, ySplit: 1 }] });
-  var cols = [{ header: "Category", width: 24 }, { header: "Feature", width: 38 }];
-  av.forEach(function (v) { cols.push({ header: v.name, width: 16 }); cols.push({ header: v.name + " - what the source says", width: 46 }); });
-  ws.columns = cols; head(ws.getRow(1));
-  var n = 0, lastCat = null;
+  /* Sheet 1: Feature Comparison, same layout as the team's WhatsUp Gold sheet */
+  var ws = wb.addWorksheet("Feature Comparison", { views: [{ state: "frozen", ySplit: 2 }] });
+  ws.getColumn(1).width = 52; for (var k = 2; k <= nc; k++) ws.getColumn(k).width = nc > 3 ? 40 : 48;
+  ws.mergeCells(1, 1, 1, nc);
+  var t = ws.getCell(1, 1); t.value = "Feature Comparison: " + mot.name + " vs " + comp.map(function (v) { return v.name; }).join(", "); t.font = { bold: true, size: 14 };
+  var hr = ws.addRow(["Dimension"].concat(av.map(function (v) { return v.name; })));
+  hr.eachCell(function (c) { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = solid("FF111111"); });
+  var lastCat = null, n = 0;
   caps.forEach(function (k, i) {
     if (!S.cats[k.cat]) return;
     if (S.q && k.name.toLowerCase().indexOf(S.q) < 0) return;
     if (S.lead && !ld[i]) return;
-    var vals = [k.cat, k.name];
-    av.forEach(function (v) { var x = v.cells[i]; vals.push(lab(x)); vals.push(x[1] && x[1] !== lab(x) ? x[1] : ""); });
-    var r = ws.addRow(vals); n++;
-    r.getCell(1).font = { bold: true, color: { argb: lastCat === k.cat ? "FF999999" : "FFD9540A" } }; lastCat = k.cat;
-    r.getCell(2).font = { bold: true };
+    if (k.cat !== lastCat) {
+      var cr = ws.addRow([k.cat]); ws.mergeCells(cr.number, 1, cr.number, nc);
+      var cc = cr.getCell(1); cc.font = { bold: true, color: { argb: "FFFFFFFF" } }; cc.fill = solid("FFFF6A13"); lastCat = k.cat;
+    }
+    var r = ws.addRow([k.name].concat(av.map(function (v) { return lab(v.cells[i]); }))); n++;
+    r.eachCell({ includeEmpty: true }, function (c) { c.alignment = { vertical: "top", wrapText: true }; });
     av.forEach(function (v, j) {
-      var x = v.cells[i], st = XL_COL[x[0]] || XL_COL.U, c = r.getCell(3 + j * 2), f = r.getCell(4 + j * 2);
-      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: st[0] } };
-      c.font = { bold: true, color: { argb: st[1] } };
-      if (safeUrl(x[2])) c.value = { text: lab(x), hyperlink: x[2], tooltip: "Open the vendor page" }, c.font = { bold: true, underline: true, color: { argb: st[1] } };
-      c.alignment = { vertical: "top", wrapText: true }; f.alignment = { vertical: "top", wrapText: true }; f.font = { color: { argb: "FF444444" }, size: 10 };
-    });
-    r.eachCell({ includeEmpty: true }, function (c) { c.border = box; if (!c.alignment) c.alignment = { vertical: "top", wrapText: true }; });
-  });
-  ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: cols.length } };
-
-  /* 2. Where Motadata leads */
-  var wl = wb.addWorksheet("Where Motadata leads", { views: [{ state: "frozen", ySplit: 1 }] });
-  wl.columns = [{ header: "Category", width: 24 }, { header: "Feature", width: 40 }, { header: "Competitor", width: 24 }, { header: "Their status", width: 18 }, { header: "What the source says", width: 70 }];
-  head(wl.getRow(1));
-  caps.forEach(function (k, i) {
-    if (!S.cats[k.cat] || !ld[i]) return;
-    av.slice(1).forEach(function (v) {
-      var x = v.cells[i]; if (x[0] !== "N" && x[0] !== "P") return;
-      var r = wl.addRow([k.cat, k.name, v.name, lab(x), x[1] && x[1] !== lab(x) ? x[1] : ""]), st = XL_COL[x[0]];
-      r.getCell(4).fill = { type: "pattern", pattern: "solid", fgColor: { argb: st[0] } }; r.getCell(4).font = { bold: true, color: { argb: st[1] } };
-      r.eachCell({ includeEmpty: true }, function (c) { c.border = box; c.alignment = { vertical: "top", wrapText: true }; });
+      var x = v.cells[i], c = r.getCell(2 + j), st = x[0], col = XL_COL[st];
+      if (st === "Y" || st === "P" || st === "N") { c.fill = solid(col[0]); c.font = { bold: true, color: { argb: col[1] } }; }
+      if (safeUrl(x[2])) c.value = { text: String(lab(x)), hyperlink: x[2] };
+      if (safeUrl(x[2]) && (st === "Y" || st === "P" || st === "N")) c.font = { bold: true, color: { argb: col[1] } };
+      var fnd = x[1] && x[1] !== lab(x) ? x[1] : "";
+      if ((st === "N" || st === "P") && (fnd || safeUrl(x[2]))) c.note = { texts: [{ text: (fnd ? fnd + "\n" : "") + (safeUrl(x[2]) ? "Source: " + x[2] : "") }], margins: { insetmode: "custom", inset: [0.1, 0.1, 0.1, 0.1] } };
     });
   });
+  var fr = ws.addRow([""]); fr = ws.addRow(["Not documented means it was not found in the vendor's official documentation pages that were read; it is not proof that the feature is absent. Click a cell to open the source page, or hover for what the source says. Pricing is intentionally not compared. Generated " + new Date().toLocaleDateString("en-IN", { dateStyle: "long" }) + "; sources last checked " + fmt(ST.generatedAt) + "."]);
+  ws.mergeCells(fr.number, 1, fr.number, nc); fr.getCell(1).font = { italic: true, size: 10, color: { argb: "FF666666" } }; fr.getCell(1).alignment = { wrapText: true, vertical: "top" }; fr.height = 42;
 
-  /* 3. Editions (no pricing) */
-  var we = wb.addWorksheet("Editions");
-  we.columns = [{ header: "Product", width: 26 }, { header: "Edition", width: 28 }, { header: "What it includes", width: 90 }, { header: "Source", width: 50 }]; head(we.getRow(1));
-  av.forEach(function (v) {
-    var e = D.editions[v.id] || [];
-    e.forEach(function (x) {
-      var r = we.addRow([v.name, x.name, x.desc, safeUrl(x.url) ? { text: x.url, hyperlink: x.url } : ""]);
-      r.eachCell({ includeEmpty: true }, function (c) { c.border = box; c.alignment = { vertical: "top", wrapText: true }; });
-    });
-  });
-
-  /* 4. Sources */
-  var wsrc = wb.addWorksheet("Sources");
-  wsrc.columns = [{ header: "Product", width: 26 }, { header: "Feature", width: 40 }, { header: "Status", width: 16 }, { header: "Source page", width: 80 }, { header: "Last checked", width: 22 }, { header: "Page state", width: 16 }]; head(wsrc.getRow(1));
-  av.forEach(function (v) {
+  /* Sheet 2: Key Advantages */
+  var wk = wb.addWorksheet("Key Advantages");
+  wk.getColumn(1).width = 40; wk.getColumn(2).width = 110;
+  var kh = wk.addRow(["Area", "Strongest point for " + mot.name]);
+  kh.eachCell(function (c) { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = solid("FF111111"); });
+  var cats = []; caps.forEach(function (k) { if (S.cats[k.cat] && cats.indexOf(k.cat) < 0) cats.push(k.cat); });
+  cats.forEach(function (cat) {
+    var items = [];
     caps.forEach(function (k, i) {
-      if (!S.cats[k.cat]) return; var x = v.cells[i]; if (!safeUrl(x[2])) return; var s = ST.urls[x[2]];
-      var r = wsrc.addRow([v.name, k.name, lab(x), { text: x[2], hyperlink: x[2] }, s ? fmt(s.lastChecked) : "", s ? ({ ok: "Unchanged", changed: "Changed", broken: "Not loading", blocked: "Check by hand", thin: "Check by hand" }[s.state] || s.state) : ""]);
-      r.eachCell({ includeEmpty: true }, function (c) { c.border = box; c.alignment = { vertical: "top", wrapText: true }; });
+      if (k.cat !== cat || !ld[i]) return;
+      var who = []; comp.forEach(function (v) { var x = v.cells[i]; if (x[0] === "N" || x[0] === "P") who.push(v.name + (x[0] === "P" ? " (partial)" : "")); });
+      items.push(k.name + (comp.length > 1 ? " [" + who.join(", ") + "]" : (comp[0] && comp[0].cells[i][0] === "P" ? " (partial in " + comp[0].name + ")" : "")));
     });
+    var r = wk.addRow([cat, items.length ? mot.name + " includes " + items.join("; ") + "." : "No gap against the selected competitors in this area."]);
+    r.eachCell({ includeEmpty: true }, function (c) { c.alignment = { vertical: "top", wrapText: true }; });
   });
-
-  /* 5. Read me */
-  var wn = wb.addWorksheet("Read me"); wn.getColumn(1).width = 120;
-  var now = new Date().toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" });
-  [
-    ["Motadata " + line().label + " comparison"],
-    ["Generated " + now + ". Sources last checked " + fmt(ST.generatedAt) + "."],
-    ["Compared: " + av.map(function (v) { return v.name; }).join(", ")],
-    [n + " feature rows on the Comparison sheet" + (picked.length ? "" : " (no competitor was selected, so every competitor is included)") + "."],
-    [""],
-    ["Colour code"],
-    ["Yes (green): documented as included. Partial (amber): add-on, separate product or higher edition. Not documented (red): not found in the vendor documentation pages that were read. This is not proof that the feature is absent."],
-    ["Each status cell links to the official vendor page the verdict came from. Information comes from vendor documentation and product pages only. Pricing is intentionally not compared."],
-    ["Vendors change their products. Check the linked page before quoting a row to a customer."],
-    ["Some ServiceNow cells rely on product pages or PDFs because the documentation site could not always be read, so treat those as weaker evidence."]
-  ].forEach(function (a, i) { var r = wn.addRow(a); r.getCell(1).alignment = { wrapText: true, vertical: "top" }; if (i === 0) r.getCell(1).font = { bold: true, size: 16, color: { argb: "FFD9540A" } }; if (i === 5) r.getCell(1).font = { bold: true }; });
 
   return wb.xlsx.writeBuffer().then(function (buf) {
     var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
