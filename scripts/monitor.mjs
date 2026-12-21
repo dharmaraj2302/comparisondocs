@@ -63,6 +63,7 @@ const VOLATILE = [
   /^(last )?(updated|modified|reviewed)\b/i, /^published\b/i, /^©|^copyright\b/i,
   /^(accept|reject|manage) (all )?cookies/i, /cookie (policy|settings|preferences)/i,
   /^\W*\d[\d\s.,:/-]*\W*$/, // lines that are only numbers or dates
+  /^(we'?re|we are) (offline|online)\b/i, /^leave a message$/i, /^(close|download|login|register|expand all|save (page|site) as pdf)$/i, // chat widget and page chrome
 ];
 export function toText(html) {
   let h = html.replace(/<!--[\s\S]*?-->/g, " ");
