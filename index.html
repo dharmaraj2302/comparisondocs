@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://comparisondocs.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://comparisondocs.vercel.app/assets/og.png">
-<link rel="stylesheet" href="assets/styles.css?v=20261221b">
+<link rel="stylesheet" href="assets/styles.css?v=20261221c">
 </head>
 <body>
 <header class="top">
@@ -26,10 +26,11 @@
       <h1>Motadata comparison</h1>
       <p>ObserveOps and ServiceOps against similar tools. Every verdict links to the vendor page it came from.</p>
     </div>
-    <div class="top-act"><button class="xl" id="dsObs" type="button" title="Download the ObserveOps datasheet as a PDF">&#11015; ObserveOps datasheet</button><button class="xl" id="dsItsm" type="button" title="Download the ServiceOps datasheet as a PDF">&#11015; ServiceOps datasheet</button><button class="xl" id="xlsx" type="button" title="Download the current comparison as an Excel workbook">&#11015; Download Excel</button><a class="fresh" id="fresh" href="#sources" aria-live="polite">Loading…</a></div>
+    <div class="top-act"><button class="xl" id="xlsx" type="button" title="Download the current comparison as an Excel workbook">&#11015; Download Excel</button><a class="fresh" id="fresh" href="#sources" aria-live="polite">Loading…</a></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <button data-tab="compare" class="on">Compare</button>
+    <button data-tab="datasheet">Datasheet (PDF)</button>
     <button data-tab="leads">Where Motadata leads</button>
     <button data-tab="editions">Editions</button>
     <button data-tab="sources">Sources &amp; monitoring</button>
@@ -60,12 +61,13 @@
 
   <main>
     <section id="tab-compare">
-      <div class="exbar"><button class="xl" id="xlsx2" type="button">&#11015; Download this comparison as Excel</button><button class="xl" id="dsObs2" type="button">&#11015; ObserveOps datasheet (PDF)</button><button class="xl" id="dsItsm2" type="button">&#11015; ServiceOps datasheet (PDF)</button><span class="note" id="xlNote">Uses the product line, competitors and categories selected on the left.</span></div>
+      <div class="exbar"><button class="xl" id="xlsx2" type="button">&#11015; Download this comparison as Excel</button><span class="note" id="xlNote">Uses the product line, competitors and categories selected on the left.</span></div>
       <div class="legend" id="legend"></div>
       <div class="kpis" id="kpis"></div>
       <div class="tablewrap"><table id="tbl"></table></div>
       <p class="note" id="tblNote"></p>
     </section>
+    <section id="tab-datasheet" class="hidden"><div id="datasheet"></div></section>
     <section id="tab-leads" class="hidden"><div id="leads"></div></section>
     <section id="tab-editions" class="hidden"><div id="editions"></div></section>
     <section id="tab-sources" class="hidden"><div id="sources"></div></section>
@@ -78,6 +80,6 @@
 </aside>
 
 <footer class="foot">Information comes from each vendor's public documentation and product pages. Pricing is intentionally not compared. Vendors change their products, so check the linked page before quoting a row to a customer.</footer>
-<script src="assets/app.js?v=20261221b"></script>
+<script src="assets/app.js?v=20261221c"></script>
 </body>
 </html>

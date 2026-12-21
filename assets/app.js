@@ -4,14 +4,14 @@ var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function safeUrl(u) { return /^https?:\/\//.test(u || "") ? u : ""; }
 
-var D = null, ST = { generatedAt: null, summary: {}, urls: {} };
-var S = { line: "obs", tab: "compare", sel: {}, cats: {}, q: "", lead: false, srcFilter: "" };
-var TABS = ["compare", "leads", "editions", "sources"];
+var D = null, DS = null, ST = { generatedAt: null, summary: {}, urls: {} };
+var S = { line: "obs", tab: "compare", sel: {}, cats: {}, q: "", lead: false, srcFilter: "", ds: { line: "obs", mods: {} } };
+var TABS = ["compare", "datasheet", "leads", "editions", "sources"];
 
 /* ---------- loading ---------- */
 function getJson(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
-Promise.all([getJson("data/data.json"), getJson("data/status.json").catch(function () { return ST; })]).then(function (r) {
-  D = r[0]; ST = r[1] || ST;
+Promise.all([getJson("data/data.json"), getJson("data/status.json").catch(function () { return ST; }), getJson("data/datasheet.json").catch(function () { return null; })]).then(function (r) {
+  D = r[0]; ST = r[1] || ST; DS = r[2];
   readHash(); resetFilters(true); bind(); render();
 }).catch(function (e) {
   document.querySelector("main").innerHTML = '<div class="card"><h3>The data could not be loaded</h3><p>' + esc(e.message) + '. If you opened this file directly from disk, run <code>npm run dev</code> and open the address it prints.</p></div>';
@@ -63,8 +63,15 @@ function bind() {
   };
   function bind(id, fn) { var el = $(id); if (el) el.onclick = fn; }
   bind("xlsx", exportXlsx); bind("xlsx2", exportXlsx);
-  bind("dsObs", function () { exportDatasheet("obs"); }); bind("dsItsm", function () { exportDatasheet("itsm"); });
-  bind("dsObs2", function () { exportDatasheet("obs"); }); bind("dsItsm2", function () { exportDatasheet("itsm"); });
+  var dsTab = $("tab-datasheet");
+  dsTab.onclick = function (e) {
+    var l = e.target.closest && e.target.closest("[data-l]"); if (l) { S.ds.line = l.getAttribute("data-l"); S.ds.mods = {}; drawDatasheetTab(); return; }
+    var b = e.target.getAttribute && e.target.getAttribute("data-act");
+    if (b === "all") { dsMods().forEach(function (m) { S.ds.mods[m.id] = true; }); drawDatasheetTab(); }
+    if (b === "none") { S.ds.mods = {}; drawDatasheetTab(); }
+    if (b === "go") exportDatasheet();
+  };
+  dsTab.onchange = function (e) { var m = e.target.getAttribute && e.target.getAttribute("data-m"); if (m) { S.ds.mods[m] = e.target.checked; drawDatasheetTab(); } };
   $("fresh").onclick = function (e) { e.preventDefault(); S.tab = "sources"; S.srcFilter = ""; render(); };
 }
 
@@ -74,11 +81,13 @@ function render() {
   $("pl-itsm").className = S.line === "itsm" ? "on" : "";
   Array.prototype.forEach.call($("tabs").children, function (b) { b.className = b.getAttribute("data-tab") === S.tab ? "on" : ""; });
   TABS.forEach(function (t) { $("tab-" + t).classList.toggle("hidden", t !== S.tab); });
-  document.querySelector(".wrap").classList.toggle("nosidebar", S.tab === "sources");
-  $("side").classList.toggle("hidden", S.tab === "sources");
+  var wide = S.tab === "sources" || S.tab === "datasheet";
+  document.querySelector(".wrap").classList.toggle("nosidebar", wide);
+  $("side").classList.toggle("hidden", wide);
   $("filterPanel").classList.toggle("hidden", S.tab !== "compare");
   drawFresh(); drawChips();
   if (S.tab === "compare") { drawLegend(); drawTable(); }
+  if (S.tab === "datasheet") drawDatasheetTab();
   if (S.tab === "leads") drawLeads();
   if (S.tab === "editions") drawEditions();
   if (S.tab === "sources") drawSources();
@@ -309,14 +318,6 @@ function buildXlsx() {
 }
 
 
-function exportDatasheet(key) {
-  var btns = [$("dsObs"), $("dsItsm"), $("dsObs2"), $("dsItsm2")].filter(Boolean), old = btns.map(function (b) { return b.innerHTML; });
-  btns.forEach(function (b) { b.disabled = true; b.textContent = "Building PDF…"; });
-  loadScript("assets/vendor/pdf-lib.min.js").then(function () { return loadScript("assets/vendor/fontkit.umd.min.js"); })
-    .then(function () { return buildDatasheet(key); }).catch(function (e) { alert("Datasheet export failed: " + e.message); }).then(function () {
-      btns.forEach(function (b, i) { b.disabled = false; b.innerHTML = old[i]; });
-    });
-}
 function loadScript(src) {
   var key = src.split("/").pop();
   return new Promise(function (ok, bad) {
@@ -324,10 +325,54 @@ function loadScript(src) {
     var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error("Could not load " + key)); }; document.head.appendChild(s);
   });
 }
-function buildDatasheet(only) {
-  var P = PDFLib, rgb = P.rgb, CORAL = rgb(242 / 255, 88 / 255, 86 / 255), GREY = rgb(0.941, 0.941, 0.941), INK = rgb(0.13, 0.13, 0.13), MUTE = rgb(0.45, 0.45, 0.45), LINE = rgb(0.89, 0.89, 0.89), WHITE = rgb(1, 1, 1);
+
+/* ---------- Datasheet tab ---------- */
+function dsLine() { return DS && DS[S.ds.line]; }
+function dsMods() { return dsLine() ? dsLine().modules : []; }
+function motV(key) { return D.lines[key].vendors.filter(function (v) { return v.mot; })[0]; }
+function hits(mod, sel) { return mod === "*" || mod.some(function (m) { return sel[m]; }); }
+function pickedIds() { return dsMods().filter(function (m) { return S.ds.mods[m.id]; }).map(function (m) { return m.id; }); }
+function dsPlan(key, ids) {
+  var L = DS[key], sel = {}; ids.forEach(function (i) { sel[i] = true; });
+  function pick(list) { return (list || []).filter(function (x) { return hits(x.mod, sel); }); }
+  return { sel: sel, scan: pick(L.scan), imp: pick(L.import), admin: pick(L.admin), integ: pick(L.integrations) };
+}
+function drawDatasheetTab() {
+  var box = $("datasheet"); if (!box) return;
+  if (!DS) { box.innerHTML = '<div class="card"><h3>Datasheet</h3><p>The module list could not be loaded.</p></div>'; return; }
+  var key = S.ds.line, L = DS[key], ids = pickedIds(), n = ids.length, mv = motV(key), caps = D.lines[key].caps;
+  var h = '<div class="card dscard"><h3>Product datasheet (PDF)</h3><p class="note">Pick the product and the modules the customer is buying. The PDF contains only those modules, plus Platform, Administration and Integrations, with the discovery scan types and import wizard details for the modules you chose highlighted.</p>';
+  h += '<div class="seg dsline"><button data-l="obs" class="' + (key === "obs" ? "on" : "") + '">ObserveOps</button><button data-l="itsm" class="' + (key === "itsm" ? "on" : "") + '">ServiceOps</button></div>';
+  h += '<div class="dshead"><h4>Modules</h4><span><button class="lnk" data-act="all">Select all</button> · <button class="lnk" data-act="none">Clear</button></span></div><div class="dsmods">';
+  L.modules.forEach(function (m) {
+    var cnt = 0; caps.forEach(function (c, i) { if (m.cats.indexOf(c.cat) >= 0 && /[YPT]/.test(mv.cells[i][0])) cnt++; });
+    h += '<label class="dsmod' + (S.ds.mods[m.id] ? " on" : "") + '"><input type="checkbox" data-m="' + esc(m.id) + '"' + (S.ds.mods[m.id] ? " checked" : "") + '><span><b>' + esc(m.name) + '</b><em>' + esc(m.desc) + " · " + cnt + " features</em></span></label>";
+  });
+  h += "</div>";
+  if (n) {
+    var P = dsPlan(key, ids);
+    h += '<div class="dssum"><b>This PDF will include</b><ul><li>' + n + " module" + (n > 1 ? "s" : "") + ": " + esc(ids.map(function (i) { return L.modules.filter(function (m) { return m.id === i; })[0].name; }).join(", ")) + "</li>"
+      + "<li>Always: Platform &amp; Deployment, Administration, Integrations</li>"
+      + '<li>Highlighted for your selection: <span class="tag">' + P.scan.length + " scan / discovery</span> <span class=\"tag\">" + P.imp.length + " import</span> <span class=\"tag\">" + P.admin.length + " admin</span> <span class=\"tag\">" + P.integ.length + " integration</span></li></ul></div>";
+  } else h += '<div class="dssum">Tick at least one module to enable the download.</div>';
+  h += '<button class="xl" data-act="go" id="dsGo"' + (n ? "" : " disabled") + '>&#11015; Download ' + esc(D.lines[key].label) + " datasheet (PDF)</button></div>";
+  box.innerHTML = h;
+}
+function exportDatasheet() {
+  var b = $("dsGo"), old = b ? b.innerHTML : ""; if (b) { b.disabled = true; b.textContent = "Building PDF…"; }
+  loadScript("assets/vendor/pdf-lib.min.js").then(function () { return loadScript("assets/vendor/fontkit.umd.min.js"); })
+    .then(function () { return buildDatasheet(S.ds.line, pickedIds()); }).catch(function (e) { alert("Datasheet export failed: " + e.message); }).then(function () {
+      var x = $("dsGo"); if (x) { x.disabled = !pickedIds().length; x.innerHTML = old; }
+    });
+}
+
+/* ---------- PDF ---------- */
+function buildDatasheet(key, ids) {
+  if (!ids.length) return Promise.resolve();
+  var P = PDFLib, rgb = P.rgb, CORAL = rgb(242 / 255, 88 / 255, 86 / 255), TINT = rgb(1, 0.953, 0.949), GREY = rgb(0.941, 0.941, 0.941), INK = rgb(0.13, 0.13, 0.13), MUTE = rgb(0.45, 0.45, 0.45), LINE = rgb(0.89, 0.89, 0.89), WHITE = rgb(1, 1, 1), BLUE = rgb(0.02, 0.39, 0.76);
   var PW = 595.28, PH = 841.89, MX = 37, TW = PW - 2 * MX, COLX = 460, BANNER_H = 211, FOOT_H = 62;
-  function get(u, bin) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("Missing " + u); return r.arrayBuffer(); }); }
+  function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("Missing " + u); return r.arrayBuffer(); }); }
+  var L = DS[key], plan = dsPlan(key, ids), mv = motV(key), caps = D.lines[key].caps;
   return Promise.all(["Inter-Regular.ttf", "Inter-SemiBold.ttf", "Poppins-Medium.ttf", "banner.png", "logo.png", "qr.png"].map(function (f) { return get("assets/pdf/" + f); })).then(function (b) {
     return P.PDFDocument.create().then(function (doc) {
       doc.registerFontkit(window.fontkit);
@@ -340,12 +385,15 @@ function buildDatasheet(only) {
           words.forEach(function (wd) { var tr = cur ? cur + " " + wd : wd; if (font.widthOfTextAtSize(tr, size) <= w || !cur) cur = tr; else { lines.push(cur); cur = wd; } });
           if (cur) lines.push(cur); return lines;
         }
-        var page, y;
+        function titleCase(t) { return clean(t).toLowerCase().replace(/(^|[\s&\/(-])([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); }).replace(/\b(Itsm|Cmdb|Ai|Itil|Sla|Slo|Apm|Rum|Snmp|Wan|Ups|Nccm|Ncm)\b/g, function (m) { return m.toUpperCase(); }); }
+        var page, y, sources = [];
+        function addSource(u) { if (safeUrl(u) && sources.indexOf(u) < 0) sources.push(u); }
         function addLink(pg, x, yy, w, h, url) {
           var ref = doc.context.register(doc.context.obj({ Type: "Annot", Subtype: "Link", Rect: [x, yy, x + w, yy + h], Border: [0, 0, 0], A: { Type: "Action", S: "URI", URI: P.PDFString.of(url) } }));
           var ex = pg.node.Annots(); if (ex) ex.push(ref); else pg.node.set(P.PDFName.of("Annots"), doc.context.obj([ref]));
         }
         function newPage() { page = doc.addPage([PW, PH]); y = PH - 44; }
+        function centred(t, font, size, yy, color, x0, w) { var tw = font.widthOfTextAtSize(t, size); page.drawText(t, { x: x0 + (w - tw) / 2, y: yy, size: size, font: font, color: color }); }
         function banner(title, sub) {
           page = doc.addPage([PW, PH]);
           page.drawImage(imgBanner, { x: 0, y: PH - BANNER_H, width: PW, height: BANNER_H });
@@ -353,19 +401,26 @@ function buildDatasheet(only) {
           var lw = 150, lh = lw * imgLogo.height / imgLogo.width;
           page.drawImage(imgLogo, { x: PW - MX - lw + 6, y: PH - 48 - lh, width: lw, height: lh });
           page.drawText(clean(title), { x: 30, y: PH - 140, size: 36, font: fB, color: rgb(0.07, 0.07, 0.07) });
-          page.drawText(clean(sub), { x: 31, y: PH - 164, size: 9, font: fR, color: MUTE });
+          wrap(sub, fR, 8.5, TW - 10).slice(0, 3).forEach(function (ln, i) { page.drawText(ln, { x: 31, y: PH - 160 - i * 11, size: 8.5, font: fR, color: MUTE }); });
           y = PH - BANNER_H - 3.6 - 30;
         }
-        function heading(t) { t = clean(t).toLowerCase().replace(/(^|[\s&\/-])([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); }).replace(/\b(Itsm|Cmdb|Ai|Itil|Sla|Apm|Rum|Snmp)\b/g, function (m) { return m.toUpperCase(); }); page.drawText(t, { x: MX, y: y - 10, size: 12.5, font: fH, color: CORAL }); y -= 22; }
+        function heading(t) { page.drawText(titleCase(t), { x: MX, y: y - 10, size: 12.5, font: fH, color: CORAL }); y -= 22; }
+        function moduleHead(name, desc) {
+          if (y - 90 < 40) newPage();
+          page.drawText(clean(name), { x: MX, y: y - 14, size: 16, font: fH, color: INK }); y -= 22;
+          page.drawRectangle({ x: MX, y: y - 1.2, width: TW, height: 1.2, color: CORAL }); y -= 6;
+          if (desc) { page.drawText(clean(desc), { x: MX, y: y - 9, size: 8, font: fR, color: MUTE }); y -= 20; } else y -= 8;
+        }
         function tableHead(colLabel) {
           page.drawRectangle({ x: MX, y: y - 14, width: COLX - MX, height: 14, color: GREY });
           page.drawText("Features", { x: MX + 5, y: y - 10, size: 7.5, font: fB, color: INK });
           page.drawRectangle({ x: COLX, y: y - 14, width: PW - MX - COLX, height: 14, color: CORAL });
-          var tw = fB.widthOfTextAtSize(colLabel, 7.5); page.drawText(colLabel, { x: COLX + (PW - MX - COLX - tw) / 2, y: y - 10, size: 7.5, font: fB, color: WHITE });
+          centred(colLabel, fB, 7.5, y - 10, WHITE, COLX, PW - MX - COLX);
           y -= 14;
         }
         function rowH(item) { return 5 + 7.5 * 1.35 + item.d.length * 7 * 1.3 + 4; }
         function section(cat, items, colLabel) {
+          if (!items.length) return;
           var need = 22 + 14 + rowH(items[0]) + (items[1] ? rowH(items[1]) : 0);
           if (y - need < 40) newPage();
           heading(cat); tableHead(colLabel);
@@ -374,54 +429,92 @@ function buildDatasheet(only) {
             if (y - h < 40) { newPage(); tableHead(colLabel); }
             page.drawText(it.n, { x: MX + 5, y: y - 5 - 7.5, size: 7.5, font: fR, color: INK });
             it.d.forEach(function (ln, i) { page.drawText(ln, { x: MX + 5, y: y - 5 - 7.5 - 9 - i * 9.1, size: 7, font: fR, color: MUTE }); });
-            var tw = fR.widthOfTextAtSize(it.a, 7.5);
-            page.drawText(it.a, { x: COLX + (PW - MX - COLX - tw) / 2, y: y - 5 - 7.5, size: 7.5, font: it.a === "Partial" ? fB : fR, color: INK });
+            centred(it.a, it.a === "Partial" ? fB : fR, 7.5, y - 5 - 7.5, INK, COLX, PW - MX - COLX);
             y -= h; page.drawLine({ start: { x: MX, y: y }, end: { x: PW - MX, y: y }, thickness: 0.4, color: LINE });
           });
           y -= 14;
         }
-        var date = new Date().toLocaleDateString("en-IN", { dateStyle: "long" });
-        [only].forEach(function (key) {
-          var L = D.lines[key], m = L.vendors.filter(function (v) { return v.mot; })[0], cats = [], by = {};
-          banner(L.label + " Datasheet", "Product capabilities  |  " + date);
-          L.caps.forEach(function (k, i) {
-            var x = m.cells[i], st = x[0]; if (st !== "Y" && st !== "P" && st !== "T") return;
+        function rowsFor(cat) {
+          var out = [];
+          caps.forEach(function (k, i) {
+            if (k.cat !== cat) return; var x = mv.cells[i], st = x[0]; if (st !== "Y" && st !== "P" && st !== "T") return;
             var det = st === "Y" ? "" : (st === "T" && x[3] ? x[3] : x[1]);
             det = clean(String(det).replace(/^(Per your sheet|User-supplied comparison sheet):\s*/i, ""));
-            var a = st === "Y" ? "Yes" : st === "P" ? "Partial" : "Info";
-            if (!by[k.cat]) { by[k.cat] = []; cats.push(k.cat); }
-            by[k.cat].push({ n: clean(k.name), a: a, d: det ? wrap(det, fR, 7, COLX - MX - 12) : [] });
+            addSource(x[2]);
+            out.push({ n: clean(k.name), a: st === "Y" ? "Yes" : st === "P" ? "Partial" : "Info", d: det ? wrap(det, fR, 7, COLX - MX - 12) : [] });
           });
-          cats.forEach(function (c) { section(c, by[c], "Availability"); });
-          var note = wrap("Yes = documented. Partial = only part of the capability is documented. Info = a specification or value rather than a yes/no feature. Based on Motadata's official documentation and product pages, and the Motadata team's own comparison sheet. Pricing is not included.", fR, 6.8, TW);
-          if (y - note.length * 8.5 - 30 < 40) newPage();
-          note.forEach(function (ln) { page.drawText(ln, { x: MX, y: y - 7, size: 6.8, font: fR, color: MUTE }); y -= 8.5; });
-          y -= 12;
-          var srcs = (D.sources[m.id] || []).filter(function (s) { return safeUrl(s.url); });
-          if (srcs.length) {
-            if (y - 40 < 40) newPage();
-            page.drawText("Sources", { x: MX, y: y - 9, size: 10, font: fH, color: CORAL }); y -= 18;
-            srcs.forEach(function (s) {
-              if (y - 11 < 40) newPage();
-              var t = clean(s.url); while (fR.widthOfTextAtSize(t, 6.5) > TW - 6 && t.length > 10) t = t.slice(0, -2);
-              if (t !== clean(s.url)) t += "...";
-              page.drawText(t, { x: MX + 2, y: y - 8, size: 6.5, font: fR, color: rgb(0.02, 0.39, 0.76) });
-              addLink(page, MX + 2, y - 10, fR.widthOfTextAtSize(t, 6.5), 9, s.url); y -= 10;
-            });
+          return out;
+        }
+        /* highlighted callout: tinted rows with a coral bar, title row in coral, source link on the right */
+        function callout(title, items) {
+          if (!items.length) return;
+          var rows = items.map(function (it) { return { n: clean(it.n), d: wrap(it.d, fR, 7, COLX - MX - 14), u: it.u }; });
+          function rh(r) { return 5 + 7.5 * 1.35 + r.d.length * 9.1 + 4; }
+          if (y - (20 + rh(rows[0])) < 40) newPage();
+          function head() {
+            page.drawRectangle({ x: MX, y: y - 15, width: PW - 2 * MX, height: 15, color: CORAL });
+            page.drawText(clean(title), { x: MX + 7, y: y - 10.5, size: 8, font: fB, color: WHITE });
+            centred("Source", fB, 7.5, y - 10.5, WHITE, COLX, PW - MX - COLX); y -= 15;
           }
+          head();
+          rows.forEach(function (r) {
+            var h = rh(r);
+            if (y - h < 40) { newPage(); head(); }
+            page.drawRectangle({ x: MX, y: y - h, width: PW - 2 * MX, height: h, color: TINT });
+            page.drawRectangle({ x: MX, y: y - h, width: 2.5, height: h, color: CORAL });
+            page.drawText(r.n, { x: MX + 8, y: y - 5 - 7.5, size: 7.8, font: fB, color: INK });
+            r.d.forEach(function (ln, i) { page.drawText(ln, { x: MX + 8, y: y - 5 - 7.5 - 9.2 - i * 9.1, size: 7, font: fR, color: rgb(0.3, 0.3, 0.3) }); });
+            if (safeUrl(r.u)) { var tw = fR.widthOfTextAtSize("Open page", 7); centred("Open page", fR, 7, y - 5 - 7.5, BLUE, COLX, PW - MX - COLX); addLink(page, COLX + (PW - MX - COLX - tw) / 2, y - 5 - 9, tw, 10, r.u); addSource(r.u); }
+            y -= h; page.drawLine({ start: { x: MX, y: y }, end: { x: PW - MX, y: y }, thickness: 0.6, color: WHITE });
+          });
+          y -= 14;
+        }
+        var date = new Date().toLocaleDateString("en-IN", { dateStyle: "long" });
+        var names = L.modules.filter(function (m) { return plan.sel[m.id]; });
+        banner(D.lines[key].label + " Datasheet", "Modules: " + names.map(function (m) { return m.name; }).join(", ") + "  |  " + date);
+        var shown = {};
+        function once(list) { return list.filter(function (x) { if (shown[x.n]) return false; shown[x.n] = 1; return true; }); }
+        L.base.forEach(function (c) { section(c, rowsFor(c), "Availability"); });
+        names.forEach(function (m) {
+          moduleHead(m.name, m.desc);
+          m.cats.forEach(function (c) { section(c, rowsFor(c), "Availability"); });
+          var mine = function (list) { return list.filter(function (x) { return x.mod === "*" ? true : x.mod.indexOf(m.id) >= 0; }); };
+          callout("Highlight: types of scan and discovery", once(mine(plan.scan)));
+          callout("Highlight: import wizard", once(mine(plan.imp)));
         });
-        if (y - FOOT_H - 6 < 0 || y < FOOT_H + 10) newPage();
+        moduleHead("Administration", "Setup, users and access for the selected modules");
+        L.adminCats.forEach(function (c) { section(c, rowsFor(c), "Availability"); });
+        callout("Highlight: administration", once(plan.admin));
+        moduleHead("Integrations", "How the selected modules connect to other tools");
+        L.intCats.forEach(function (c) { section(c, rowsFor(c), "Availability"); });
+        callout("Highlight: integrations", once(plan.integ));
+        var note = wrap("Yes = documented. Partial = only part of the capability is documented. Info = a specification or value rather than a yes/no feature. Based on Motadata's official documentation and product pages, and the Motadata team's own comparison sheet. Pricing is not included.", fR, 6.8, TW);
+        if (y - note.length * 8.5 - 30 < 40) newPage();
+        note.forEach(function (ln) { page.drawText(ln, { x: MX, y: y - 7, size: 6.8, font: fR, color: MUTE }); y -= 8.5; });
+        y -= 12;
+        if (sources.length) {
+          if (y - 40 < 40) newPage();
+          page.drawText("Sources", { x: MX, y: y - 9, size: 10, font: fH, color: CORAL }); y -= 18;
+          sources.forEach(function (u) {
+            if (y - 11 < 40) newPage();
+            var t = clean(u); while (fR.widthOfTextAtSize(t, 6.5) > TW - 6 && t.length > 10) t = t.slice(0, -2);
+            if (t !== clean(u)) t += "...";
+            page.drawText(t, { x: MX + 2, y: y - 8, size: 6.5, font: fR, color: BLUE });
+            addLink(page, MX + 2, y - 10, fR.widthOfTextAtSize(t, 6.5), 9, u); y -= 10;
+          });
+        }
+        if (y < FOOT_H + 14) newPage();
         page.drawRectangle({ x: 0, y: 0, width: PW, height: FOOT_H, color: CORAL });
         page.drawText("Keep in touch", { x: MX, y: FOOT_H / 2 - 4, size: 10, font: fR, color: WHITE });
         page.drawLine({ start: { x: 128, y: 12 }, end: { x: 128, y: FOOT_H - 12 }, thickness: 0.6, color: WHITE });
         ["www.motadata.com", "India: 1800 889 1915 (Toll-free), sales@motadata.com", "(c) " + new Date().getFullYear() + " Mindarray Systems Limited. All rights reserved."].forEach(function (t, i) { page.drawText(t, { x: 140, y: FOOT_H - 21 - i * 10.5, size: 7, font: fR, color: WHITE }); });
         var qh = 52, qw = qh * imgQr.width / imgQr.height;
         page.drawImage(imgQr, { x: PW - MX - qw + 4, y: (FOOT_H - qh) / 2, width: qw, height: qh });
-        doc.setTitle("Motadata " + D.lines[only].label + " Datasheet"); doc.setAuthor("Motadata");
+        doc.setTitle("Motadata " + D.lines[key].label + " Datasheet"); doc.setAuthor("Motadata");
         return doc.save().then(function (bytes) {
           var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
           var a = document.createElement("a"), u = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-          a.href = u; a.download = "Motadata-" + D.lines[only].label + "-datasheet-" + stamp + ".pdf";
+          a.href = u; a.download = "Motadata-" + D.lines[key].label + "-datasheet-" + stamp + ".pdf";
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
         });
       });

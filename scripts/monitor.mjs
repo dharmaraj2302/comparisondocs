@@ -45,6 +45,10 @@ function collectUrls() {
   for (const line of Object.values(d.lines)) for (const v of line.vendors) for (const c of v.cells) if (/^https?:/.test(c[2])) set.add(c[2]);
   for (const list of Object.values(d.editions)) for (const e of list) if (/^https?:/.test(e.url)) set.add(e.url);
   for (const list of Object.values(d.sources)) for (const s of list) if (/^https?:/.test(s.url)) set.add(s.url);
+  try {
+    const ds = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "datasheet.json"), "utf8"));
+    for (const line of Object.values(ds)) for (const k of ["scan", "import", "admin", "integrations"]) for (const x of line[k] || []) if (/^https?:/.test(x.u)) set.add(x.u);
+  } catch (e) { /* datasheet.json is optional */ }
   return [...set].sort();
 }
 
