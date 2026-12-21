@@ -63,7 +63,7 @@ function bind() {
   };
   function bind(id, fn) { var el = $(id); if (el) el.onclick = fn; }
   bind("xlsx", exportXlsx); bind("xlsx2", exportXlsx);
-  var dsTab = $("tab-datasheet");
+  var dsTab = $("tab-datasheet") || document.createElement("div");
   dsTab.onclick = function (e) {
     var l = e.target.closest && e.target.closest("[data-l]"); if (l) { S.ds.line = l.getAttribute("data-l"); S.ds.mods = {}; drawDatasheetTab(); return; }
     var b = e.target.getAttribute && e.target.getAttribute("data-act");
@@ -80,7 +80,7 @@ function render() {
   $("pl-obs").className = S.line === "obs" ? "on" : "";
   $("pl-itsm").className = S.line === "itsm" ? "on" : "";
   Array.prototype.forEach.call($("tabs").children, function (b) { b.className = b.getAttribute("data-tab") === S.tab ? "on" : ""; });
-  TABS.forEach(function (t) { $("tab-" + t).classList.toggle("hidden", t !== S.tab); });
+  TABS.forEach(function (t) { var el = $("tab-" + t); if (el) el.classList.toggle("hidden", t !== S.tab); });
   var wide = S.tab === "sources" || S.tab === "datasheet";
   document.querySelector(".wrap").classList.toggle("nosidebar", wide);
   $("side").classList.toggle("hidden", wide);
