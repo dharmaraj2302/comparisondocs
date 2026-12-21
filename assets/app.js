@@ -235,9 +235,6 @@ function openDrawer(vid, i) {
 
 /* ---------- Excel export (built in the browser, nothing is uploaded) ---------- */
 var XL_COL = { Y: ["FFE2F4E5", "FF1E7B34"], P: ["FFFFF1DB", "FF9A5B00"], N: ["FFFBE4E1", "FFB3261E"], T: ["FFFFFFFF", "FF14171F"], U: ["FFEEEEEE", "FF666666"] };
-function loadScript(src) {
-  return new Promise(function (ok, bad) { if (window.ExcelJS) return ok(); var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error("Could not load the Excel library")); }; document.head.appendChild(s); });
-}
 function exportXlsx() {
   var btns = [$("xlsx"), $("xlsx2")], old = btns.map(function (b) { return b.innerHTML; });
   btns.forEach(function (b) { b.disabled = true; b.textContent = "Building Excel…"; });
@@ -308,50 +305,124 @@ function buildXlsx() {
   });
 }
 
+
 function exportDatasheet() {
   var btns = [$("ds"), $("ds2")], old = btns.map(function (b) { return b.innerHTML; });
-  btns.forEach(function (b) { b.disabled = true; b.textContent = "Building datasheet…"; });
-  loadScript("assets/vendor/exceljs.min.js").then(buildDatasheet).catch(function (e) { alert("Datasheet export failed: " + e.message); }).then(function () {
-    btns.forEach(function (b, i) { b.disabled = false; b.innerHTML = old[i]; });
+  btns.forEach(function (b) { b.disabled = true; b.textContent = "Building PDF…"; });
+  loadScript("assets/vendor/pdf-lib.min.js").then(function () { return loadScript("assets/vendor/fontkit.umd.min.js"); })
+    .then(buildDatasheet).catch(function (e) { alert("Datasheet export failed: " + e.message); }).then(function () {
+      btns.forEach(function (b, i) { b.disabled = false; b.innerHTML = old[i]; });
+    });
+}
+function loadScript(src) {
+  var key = src.split("/").pop();
+  return new Promise(function (ok, bad) {
+    if ((key.indexOf("exceljs") === 0 && window.ExcelJS) || (key.indexOf("pdf-lib") === 0 && window.PDFLib) || (key.indexOf("fontkit") === 0 && window.fontkit)) return ok();
+    var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error("Could not load " + key)); }; document.head.appendChild(s);
   });
 }
 function buildDatasheet() {
-  var wb = new ExcelJS.Workbook(); wb.creator = "Motadata datasheet"; wb.created = new Date();
-  function solid(c) { return { type: "pattern", pattern: "solid", fgColor: { argb: c } }; }
-  var AV = { Y: "Yes", P: "Partial", T: "Specification" };
-  ["obs", "itsm"].forEach(function (key) {
-    var L = D.lines[key], m = L.vendors.filter(function (v) { return v.mot; })[0];
-    var ws = wb.addWorksheet(L.label, { views: [{ state: "frozen", ySplit: 2 }] });
-    ws.getColumn(1).width = 52; ws.getColumn(2).width = 16; ws.getColumn(3).width = 80; ws.getColumn(4).width = 34;
-    ws.mergeCells(1, 1, 1, 4);
-    var t = ws.getCell(1, 1); t.value = m.name + ": Product Datasheet"; t.font = { bold: true, size: 14 };
-    var hr = ws.addRow(["Capability", "Availability", "Details", "Source"]);
-    hr.eachCell(function (c) { c.font = { bold: true, color: { argb: "FFFFFFFF" } }; c.fill = solid("FF111111"); });
-    var last = null;
-    L.caps.forEach(function (k, i) {
-      var x = m.cells[i], st = x[0];
-      if (st !== "Y" && st !== "P" && st !== "T") return;
-      if (k.cat !== last) {
-        var cr = ws.addRow([k.cat]); ws.mergeCells(cr.number, 1, cr.number, 4);
-        var cc = cr.getCell(1); cc.font = { bold: true, color: { argb: "FFFFFFFF" } }; cc.fill = solid("FFFF6A13"); last = k.cat;
-      }
-      var det = (st === "T" && x[3]) ? x[3] : x[1];
-      det = String(det || "").replace(/^(Per your sheet|User-supplied comparison sheet):\s*/i, "");
-      var r = ws.addRow([k.name, AV[st], det, safeUrl(x[2]) ? "Open source page" : "Motadata team sheet"]);
-      r.eachCell({ includeEmpty: true }, function (c) { c.alignment = { vertical: "top", wrapText: true }; });
-      var col = XL_COL[st], a = r.getCell(2);
-      if (st !== "T") { a.fill = solid(col[0]); a.font = { bold: true, color: { argb: col[1] } }; }
-      if (safeUrl(x[2])) r.getCell(4).value = { text: "Open source page", hyperlink: x[2] };
-      if (safeUrl(x[2])) r.getCell(4).font = { color: { argb: "FF0563C1" }, underline: true };
+  var P = PDFLib, rgb = P.rgb, CORAL = rgb(242 / 255, 88 / 255, 86 / 255), GREY = rgb(0.941, 0.941, 0.941), INK = rgb(0.13, 0.13, 0.13), MUTE = rgb(0.45, 0.45, 0.45), LINE = rgb(0.89, 0.89, 0.89), WHITE = rgb(1, 1, 1);
+  var PW = 595.28, PH = 841.89, MX = 37, TW = PW - 2 * MX, COLX = 460, BANNER_H = 211, FOOT_H = 62;
+  function get(u, bin) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("Missing " + u); return r.arrayBuffer(); }); }
+  return Promise.all(["Inter-Regular.ttf", "Inter-SemiBold.ttf", "Poppins-Medium.ttf", "banner.png", "logo.png", "qr.png"].map(function (f) { return get("assets/pdf/" + f); })).then(function (b) {
+    return P.PDFDocument.create().then(function (doc) {
+      doc.registerFontkit(window.fontkit);
+      return Promise.all([doc.embedFont(b[0], { subset: false }), doc.embedFont(b[1], { subset: false }), doc.embedFont(b[2], { subset: false }), doc.embedPng(b[3]), doc.embedPng(b[4]), doc.embedPng(b[5])]).then(function (r) {
+        var fR = r[0], fB = r[1], fH = r[2], imgBanner = r[3], imgLogo = r[4], imgQr = r[5];
+        var cs = {}; fR.getCharacterSet().forEach(function (c) { cs[c] = 1; });
+        function clean(t) { return String(t == null ? "" : t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u2192/g, ">").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().split("").map(function (ch) { return cs[ch.charCodeAt(0)] ? ch : "?"; }).join(""); }
+        function wrap(t, font, size, w) {
+          var words = clean(t).split(" "), lines = [], cur = "";
+          words.forEach(function (wd) { var tr = cur ? cur + " " + wd : wd; if (font.widthOfTextAtSize(tr, size) <= w || !cur) cur = tr; else { lines.push(cur); cur = wd; } });
+          if (cur) lines.push(cur); return lines;
+        }
+        var page, y;
+        function addLink(pg, x, yy, w, h, url) {
+          var ref = doc.context.register(doc.context.obj({ Type: "Annot", Subtype: "Link", Rect: [x, yy, x + w, yy + h], Border: [0, 0, 0], A: { Type: "Action", S: "URI", URI: P.PDFString.of(url) } }));
+          var ex = pg.node.Annots(); if (ex) ex.push(ref); else pg.node.set(P.PDFName.of("Annots"), doc.context.obj([ref]));
+        }
+        function newPage() { page = doc.addPage([PW, PH]); y = PH - 44; }
+        function banner(title, sub) {
+          page = doc.addPage([PW, PH]);
+          page.drawImage(imgBanner, { x: 0, y: PH - BANNER_H, width: PW, height: BANNER_H });
+          page.drawRectangle({ x: 0, y: PH - BANNER_H - 3.6, width: PW, height: 3.6, color: CORAL });
+          var lw = 150, lh = lw * imgLogo.height / imgLogo.width;
+          page.drawImage(imgLogo, { x: PW - MX - lw + 6, y: PH - 48 - lh, width: lw, height: lh });
+          page.drawText(clean(title), { x: 30, y: PH - 140, size: 36, font: fB, color: rgb(0.07, 0.07, 0.07) });
+          page.drawText(clean(sub), { x: 31, y: PH - 164, size: 9, font: fR, color: MUTE });
+          y = PH - BANNER_H - 3.6 - 30;
+        }
+        function heading(t) { t = clean(t).toLowerCase().replace(/(^|[\s&\/-])([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); }).replace(/\b(Itsm|Cmdb|Ai|Itil|Sla|Apm|Rum|Snmp)\b/g, function (m) { return m.toUpperCase(); }); page.drawText(t, { x: MX, y: y - 10, size: 12.5, font: fH, color: CORAL }); y -= 22; }
+        function tableHead(colLabel) {
+          page.drawRectangle({ x: MX, y: y - 14, width: COLX - MX, height: 14, color: GREY });
+          page.drawText("Features", { x: MX + 5, y: y - 10, size: 7.5, font: fB, color: INK });
+          page.drawRectangle({ x: COLX, y: y - 14, width: PW - MX - COLX, height: 14, color: CORAL });
+          var tw = fB.widthOfTextAtSize(colLabel, 7.5); page.drawText(colLabel, { x: COLX + (PW - MX - COLX - tw) / 2, y: y - 10, size: 7.5, font: fB, color: WHITE });
+          y -= 14;
+        }
+        function rowH(item) { return 5 + 7.5 * 1.35 + item.d.length * 7 * 1.3 + 4; }
+        function section(cat, items, colLabel) {
+          var need = 22 + 14 + rowH(items[0]) + (items[1] ? rowH(items[1]) : 0);
+          if (y - need < 40) newPage();
+          heading(cat); tableHead(colLabel);
+          items.forEach(function (it) {
+            var h = rowH(it);
+            if (y - h < 40) { newPage(); tableHead(colLabel); }
+            page.drawText(it.n, { x: MX + 5, y: y - 5 - 7.5, size: 7.5, font: fR, color: INK });
+            it.d.forEach(function (ln, i) { page.drawText(ln, { x: MX + 5, y: y - 5 - 7.5 - 9 - i * 9.1, size: 7, font: fR, color: MUTE }); });
+            var tw = fR.widthOfTextAtSize(it.a, 7.5);
+            page.drawText(it.a, { x: COLX + (PW - MX - COLX - tw) / 2, y: y - 5 - 7.5, size: 7.5, font: it.a === "Partial" ? fB : fR, color: INK });
+            y -= h; page.drawLine({ start: { x: MX, y: y }, end: { x: PW - MX, y: y }, thickness: 0.4, color: LINE });
+          });
+          y -= 14;
+        }
+        var date = new Date().toLocaleDateString("en-IN", { dateStyle: "long" });
+        ["obs", "itsm"].forEach(function (key) {
+          var L = D.lines[key], m = L.vendors.filter(function (v) { return v.mot; })[0], cats = [], by = {};
+          banner(L.label + " Datasheet", "Product capabilities  |  " + date);
+          L.caps.forEach(function (k, i) {
+            var x = m.cells[i], st = x[0]; if (st !== "Y" && st !== "P" && st !== "T") return;
+            var det = st === "Y" ? "" : (st === "T" && x[3] ? x[3] : x[1]);
+            det = clean(String(det).replace(/^(Per your sheet|User-supplied comparison sheet):\s*/i, ""));
+            var a = st === "Y" ? "Yes" : st === "P" ? "Partial" : "Info";
+            if (!by[k.cat]) { by[k.cat] = []; cats.push(k.cat); }
+            by[k.cat].push({ n: clean(k.name), a: a, d: det ? wrap(det, fR, 7, COLX - MX - 12) : [] });
+          });
+          cats.forEach(function (c) { section(c, by[c], "Availability"); });
+          var note = wrap("Yes = documented. Partial = only part of the capability is documented. Info = a specification or value rather than a yes/no feature. Based on Motadata's official documentation and product pages, and the Motadata team's own comparison sheet. Pricing is not included.", fR, 6.8, TW);
+          if (y - note.length * 8.5 - 30 < 40) newPage();
+          note.forEach(function (ln) { page.drawText(ln, { x: MX, y: y - 7, size: 6.8, font: fR, color: MUTE }); y -= 8.5; });
+          y -= 12;
+          var srcs = (D.sources[m.id] || []).filter(function (s) { return safeUrl(s.url); });
+          if (srcs.length) {
+            if (y - 40 < 40) newPage();
+            page.drawText("Sources", { x: MX, y: y - 9, size: 10, font: fH, color: CORAL }); y -= 18;
+            srcs.forEach(function (s) {
+              if (y - 11 < 40) newPage();
+              var t = clean(s.url); while (fR.widthOfTextAtSize(t, 6.5) > TW - 6 && t.length > 10) t = t.slice(0, -2);
+              if (t !== clean(s.url)) t += "...";
+              page.drawText(t, { x: MX + 2, y: y - 8, size: 6.5, font: fR, color: rgb(0.02, 0.39, 0.76) });
+              addLink(page, MX + 2, y - 10, fR.widthOfTextAtSize(t, 6.5), 9, s.url); y -= 10;
+            });
+          }
+        });
+        if (y - FOOT_H - 6 < 0 || y < FOOT_H + 10) newPage();
+        page.drawRectangle({ x: 0, y: 0, width: PW, height: FOOT_H, color: CORAL });
+        page.drawText("Keep in touch", { x: MX, y: FOOT_H / 2 - 4, size: 10, font: fR, color: WHITE });
+        page.drawLine({ start: { x: 128, y: 12 }, end: { x: 128, y: FOOT_H - 12 }, thickness: 0.6, color: WHITE });
+        ["www.motadata.com", "India: 1800 889 1915 (Toll-free), sales@motadata.com", "(c) " + new Date().getFullYear() + " Mindarray Systems Limited. All rights reserved."].forEach(function (t, i) { page.drawText(t, { x: 140, y: FOOT_H - 21 - i * 10.5, size: 7, font: fR, color: WHITE }); });
+        var qh = 52, qw = qh * imgQr.width / imgQr.height;
+        page.drawImage(imgQr, { x: PW - MX - qw + 4, y: (FOOT_H - qh) / 2, width: qw, height: qh });
+        doc.setTitle("Motadata ObserveOps and ServiceOps Datasheet"); doc.setAuthor("Motadata");
+        return doc.save().then(function (bytes) {
+          var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+          var a = document.createElement("a"), u = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+          a.href = u; a.download = "Motadata-ObserveOps-ServiceOps-datasheet-" + stamp + ".pdf";
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+        });
+      });
     });
-    var fr = ws.addRow([""]); fr = ws.addRow(["Capabilities are taken from Motadata's official documentation and product pages where a source link is shown; rows marked 'Motadata team sheet' come from Motadata's internal comparison sheet. Partial means only part of the capability is documented. Pricing is not included. Generated " + new Date().toLocaleDateString("en-IN", { dateStyle: "long" }) + "."]);
-    ws.mergeCells(fr.number, 1, fr.number, 4); fr.getCell(1).font = { italic: true, size: 10, color: { argb: "FF666666" } }; fr.getCell(1).alignment = { wrapText: true, vertical: "top" }; fr.height = 42;
-  });
-  return wb.xlsx.writeBuffer().then(function (buf) {
-    var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-    var a = document.createElement("a"), u = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
-    a.href = u; a.download = "Motadata-ObserveOps-ServiceOps-datasheet-" + stamp + ".xlsx";
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
   });
 }
 function closeDrawer() { $("drawer").classList.add("hidden"); }
