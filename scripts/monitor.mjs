@@ -157,6 +157,7 @@ async function check(url, prev, { rebase }) {
   if (baseline == null || rebase) { writeSnap(url, text); return { ...out, state: "ok", lastChanged: rebase ? t : prev?.lastChanged || null, added: 0, removed: 0 }; }
   const { added, removed } = diffCounts(baseline, text);
   if (added + removed >= MIN_CHANGED_LINES) {
+    if (process.env.SHOW_DIFF) { const A = new Set(baseline.split("\n")), B = new Set(text.split("\n")); console.log("DIFF " + url); for (const l of B) if (!A.has(l)) console.log("  + " + l.slice(0, 160)); for (const l of A) if (!B.has(l)) console.log("  - " + l.slice(0, 160)); }
     const changedBefore = prev?.state === "changed" && prev.added === added && prev.removed === removed;
     return { ...out, state: "changed", added, removed, lastChanged: changedBefore ? prev.lastChanged : t, note: `${added} line(s) added, ${removed} removed since the version last reviewed.` };
   }

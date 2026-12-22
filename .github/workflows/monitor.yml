@@ -35,6 +35,8 @@ jobs:
 
       - name: Check every source page
         if: ${{ github.event.inputs.ack == '' }}
+        env:
+          SHOW_DIFF: "1"
         run: node scripts/monitor.mjs
 
       - name: Mark source(s) as reviewed
