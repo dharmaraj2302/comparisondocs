@@ -8,6 +8,7 @@
  *
  *   node scripts/monitor.mjs                  check every source
  *   node scripts/monitor.mjs --ack all        accept the current page text as the new baseline for all sources
+ *   node scripts/monitor.mjs --ack small      accept only pages whose change is tiny (4 lines or fewer, e.g. menus)
  *   node scripts/monitor.mjs --ack <url>      the same for one source
  *   node scripts/monitor.mjs --urls file.txt  check the URLs listed in a text file (used by the tests)
  *
@@ -169,7 +170,8 @@ async function main() {
   const prevAll = fs.existsSync(statusFile) ? JSON.parse(fs.readFileSync(statusFile, "utf8")).urls || {} : {};
   let urls = collectUrls();
   let rebaseSet = null;
-  if (ackTarget && ackTarget !== "all") { if (!urls.includes(ackTarget)) { console.error("Unknown URL: " + ackTarget); process.exit(2); } rebaseSet = new Set([ackTarget]); urls = [ackTarget]; }
+  if (ackTarget === "small") { urls = urls.filter((u) => { const v = prevAll[u]; return v && v.state === "changed" && (v.added || 0) + (v.removed || 0) <= 4; }); rebaseSet = new Set(urls); }
+  else if (ackTarget && ackTarget !== "all") { if (!urls.includes(ackTarget)) { console.error("Unknown URL: " + ackTarget); process.exit(2); } rebaseSet = new Set([ackTarget]); urls = [ackTarget]; }
   if (ackTarget === "all") rebaseSet = new Set(urls);
   console.log(`${ackTarget ? "Acknowledging" : "Checking"} ${urls.length} source page(s)…`);
 
