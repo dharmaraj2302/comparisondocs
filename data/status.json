@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-22T08:00:12.591Z",
+ "generatedAt": "2026-12-22T08:57:50.903Z",
  "summary": {
   "total": 592,
-  "ok": 576,
-  "changed": 2,
+  "ok": 577,
+  "changed": 1,
   "broken": 0,
   "blocked": 7,
   "thin": 7
@@ -3359,17 +3359,16 @@
    "removed": 0
   },
   "https://help.servicedeskplus.com/configurations/user-management/configuring-ldap.html": {
-   "lastChecked": "2026-12-22T07:56:35.158Z",
-   "lastChanged": "2026-12-22T07:56:35.158Z",
+   "lastChecked": "2026-12-22T08:57:47.856Z",
+   "lastChanged": "2026-12-22T08:57:47.856Z",
    "firstSeen": "2026-12-20T15:30:30.250Z",
    "httpStatus": 200,
    "title": "Configure LDAP | Help desk customizer",
    "chars": 13134,
    "viaBrowser": true,
-   "state": "changed",
-   "added": 2,
-   "removed": 2,
-   "note": "2 line(s) added, 2 removed since the version last reviewed."
+   "state": "ok",
+   "added": 0,
+   "removed": 0
   },
   "https://help.servicedeskplus.com/configurations/user-management/configuring-roles.html": {
    "lastChecked": "2026-12-22T07:56:36.616Z",
