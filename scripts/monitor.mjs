@@ -64,6 +64,7 @@ const VOLATILE = [
   /^(last )?(updated|modified|reviewed)\b/i, /^published\b/i, /^©|^copyright\b/i,
   /^(accept|reject|manage) (all )?cookies/i, /cookie (policy|settings|preferences)/i,
   /^\W*\d[\d\s.,:/-]*\W*$/, // lines that are only numbers or dates
+  /^(all )?(views|downloads|post views):?\s*[\d,]+/i, /^\d+ \d+ obj\b/, /^\d{10} \d{5} [nf]\s*$/, /^(visit profile|related resources|keep reading|view all articles|in this article|share:?|author)$/i, // counters, PDF internals, blog furniture
   /^(we'?re|we are) (offline|online)\b/i, /^leave a message$/i, /^(close|download|login|register|expand all|save (page|site) as pdf)$/i, // chat widget and page chrome
 ];
 export function toText(html) {
