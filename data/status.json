@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-22T08:57:50.903Z",
+ "generatedAt": "2026-12-22T12:12:33.051Z",
  "summary": {
   "total": 592,
-  "ok": 577,
-  "changed": 1,
+  "ok": 578,
+  "changed": 0,
   "broken": 0,
   "blocked": 7,
   "thin": 7
@@ -3500,16 +3500,15 @@
    "removed": 0
   },
   "https://infraon.io/blog/itsm-integrations-tools-modules-use-cases-guide/": {
-   "lastChecked": "2026-12-22T07:56:49.608Z",
-   "lastChanged": "2026-12-22T07:56:49.608Z",
+   "lastChecked": "2026-12-22T12:12:28.249Z",
+   "lastChanged": "2026-12-22T12:12:28.249Z",
    "firstSeen": "2026-12-21T12:22:30.372Z",
    "httpStatus": 200,
    "title": "ITSM Integrations: Types, Use Cases and Setup Steps",
-   "chars": 20961,
-   "state": "changed",
-   "added": 28,
-   "removed": 27,
-   "note": "28 line(s) added, 27 removed since the version last reviewed."
+   "chars": 20845,
+   "state": "ok",
+   "added": 0,
+   "removed": 0
   },
   "https://infraon.io/itim-ims": {
    "lastChecked": "2026-12-22T07:56:50.045Z",
