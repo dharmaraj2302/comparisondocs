@@ -136,6 +136,37 @@ function diffCounts(base, cur) {
   return { added, removed };
 }
 
+
+/* ---------- scan-time triage: does a change touch the cells that cite this page? ---------- */
+let CELL_TERMS = null;
+const STOP = new Set("with that this from have been will also support supports supported includes include which their they them than into using used uses documented documentation page pages other more only each when where what your you the and for are not can any all via per set its".split(" "));
+function cellTerms() {
+  if (CELL_TERMS) return CELL_TERMS;
+  CELL_TERMS = new Map();
+  try {
+    const d = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "data.json"), "utf8"));
+    for (const L of Object.values(d.lines || {})) for (const v of L.vendors || []) (v.cells || []).forEach((c, i) => {
+      if (!c || !c[2]) return;
+      const words = ((c[1] || "") + " " + (L.caps[i]?.name || "")).toLowerCase().match(/[a-z][a-z0-9+-]{3,}/g) || [];
+      const set = CELL_TERMS.get(c[2]) || new Set();
+      for (const w of words) if (!STOP.has(w)) set.add(w);
+      CELL_TERMS.set(c[2], set);
+    });
+  } catch {}
+  return CELL_TERMS;
+}
+/* Returns the changed lines that mention at least 2 distinctive words of a cell citing this URL. Empty = cosmetic. */
+function touchesCells(url, base, cur) {
+  const terms = cellTerms().get(url);
+  if (!terms || !terms.size) return [];
+  const A = new Set(base.split("\n")), B = new Set(cur.split("\n")), hits = [];
+  for (const l of [...B].filter((x) => !A.has(x)).concat([...A].filter((x) => !B.has(x)))) {
+    const w = new Set((l.toLowerCase().match(/[a-z][a-z0-9+-]{3,}/g) || []).filter((x) => terms.has(x)));
+    if (w.size >= 2) hits.push(l.slice(0, 140));
+  }
+  return hits;
+}
+
 /* ---------- one URL ---------- */
 async function check(url, prev, { rebase }) {
   const t = now();
@@ -159,8 +190,13 @@ async function check(url, prev, { rebase }) {
   const { added, removed } = diffCounts(baseline, text);
   if (added + removed >= MIN_CHANGED_LINES) {
     if (process.env.SHOW_DIFF) { const A = new Set(baseline.split("\n")), B = new Set(text.split("\n")); console.log("DIFF " + url); for (const l of B) if (!A.has(l)) console.log("  + " + l.slice(0, 160)); for (const l of A) if (!B.has(l)) console.log("  - " + l.slice(0, 160)); }
+    if (!process.env.NO_TRIAGE) {
+      const hits = touchesCells(url, baseline, text);
+      if (!hits.length) { writeSnap(url, text); return { ...out, state: "ok", added: 0, removed: 0, lastChanged: t, note: `Auto-accepted at scan time: ${added} added / ${removed} removed lines, none touching the cells that cite this page.` }; }
+      out.touches = hits.slice(0, 3);
+    }
     const changedBefore = prev?.state === "changed" && prev.added === added && prev.removed === removed;
-    return { ...out, state: "changed", added, removed, lastChanged: changedBefore ? prev.lastChanged : t, note: `${added} line(s) added, ${removed} removed since the version last reviewed.` };
+    return { ...out, state: "changed", added, removed, lastChanged: changedBefore ? prev.lastChanged : t, note: `${added} line(s) added, ${removed} removed since the version last reviewed.` + (out.touches ? " Touches: " + out.touches.join(" | ") : "") };
   }
   return { ...out, state: "ok", added, removed };
 }
