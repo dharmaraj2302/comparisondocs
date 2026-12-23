@@ -65,6 +65,7 @@ const VOLATILE = [
   /^(accept|reject|manage) (all )?cookies/i, /cookie (policy|settings|preferences)/i,
   /^\W*\d[\d\s.,:/-]*\W*$/, // lines that are only numbers or dates
   /^(all )?(views|downloads|post views):?\s*[\d,]+/i, /^\d+ \d+ obj\b/, /^\d{10} \d{5} [nf]\s*$/, /^(visit profile|related resources|keep reading|view all articles|in this article|share:?|author)$/i, // counters, PDF internals, blog furniture
+  /^(ask ai|new question|switch to|floating|sidebar|full screen|copy)$/i, /^ai-generated responses may be inaccurate/i, /^how can i help you today\??$/i, /^ask me anything about\b/i, /^your use of this ai-powered assistant/i, /^what (are|do|how) .{0,60}\?.{0,200}\?$/i, // AI-assistant widgets
   /^(we'?re|we are) (offline|online)\b/i, /^leave a message$/i, /^(close|download|login|register|expand all|save (page|site) as pdf)$/i, // chat widget and page chrome
 ];
 export function toText(html) {
@@ -74,7 +75,7 @@ export function toText(html) {
   if (main) h = main[0];
   else h = h.replace(/<(nav|header|footer|aside|form)\b[\s\S]*?<\/\1>/gi, " ");
   h = h.replace(/<\/?(p|div|section|li|ul|ol|tr|td|th|table|h[1-6]|br|pre|blockquote|dd|dt|dl|summary|details|figure|figcaption)\b[^>]*>/gi, "\n");
-  h = decode(h.replace(/<[^>]+>/g, " "));
+  h = decode(h.replace(/<[^>]+>/g, " ")).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
   const lines = h.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter((l) => l.length > 1 && !VOLATILE.some((r) => r.test(l)));
   return lines.join("\n");
 }
